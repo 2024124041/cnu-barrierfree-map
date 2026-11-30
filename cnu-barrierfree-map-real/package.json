@@ -7,6 +7,7 @@
     "build": "tsc -b && vite build",
     "db:init": "node scripts/db-init.mjs",
     "check": "tsc -b",
+    "test:routing": "node scripts/test-routing.mjs",
     "dev:map": "vite --host 0.0.0.0"
   },
   "dependencies": {
