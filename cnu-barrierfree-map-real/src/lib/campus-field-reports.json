@@ -1,0 +1,2274 @@
+{
+  "version": 1,
+  "reportedAt": "2026-11-30",
+  "sourceLabel": [
+    "사용자 제공 지도 표시",
+    "User-supplied map annotations"
+  ],
+  "extraNodes": [
+    {
+      "id": -31001,
+      "lat": 36.3685727,
+      "lng": 127.3439342,
+      "tags": {
+        "cnu:source": "field-report"
+      }
+    },
+    {
+      "id": -31002,
+      "lat": 36.3685908,
+      "lng": 127.3437744,
+      "tags": {
+        "cnu:source": "field-report"
+      }
+    },
+    {
+      "id": -31003,
+      "lat": 36.3686211,
+      "lng": 127.3435726,
+      "tags": {
+        "cnu:source": "field-report"
+      }
+    },
+    {
+      "id": -31004,
+      "lat": 36.3686392,
+      "lng": 127.3434051,
+      "tags": {
+        "cnu:source": "field-report"
+      }
+    },
+    {
+      "id": -31005,
+      "lat": 36.3686512,
+      "lng": 127.343192,
+      "tags": {
+        "cnu:source": "field-report"
+      }
+    },
+    {
+      "id": -31006,
+      "lat": 36.3686631,
+      "lng": 127.342994,
+      "tags": {
+        "cnu:source": "field-report"
+      }
+    },
+    {
+      "id": -31007,
+      "lat": 36.3686752,
+      "lng": 127.3428951,
+      "tags": {
+        "cnu:source": "field-report"
+      }
+    },
+    {
+      "id": -31008,
+      "lat": 36.3686904,
+      "lng": 127.3427618,
+      "tags": {
+        "cnu:source": "field-report"
+      }
+    },
+    {
+      "id": -31009,
+      "lat": 36.3687116,
+      "lng": 127.3426438,
+      "tags": {
+        "cnu:source": "field-report"
+      }
+    },
+    {
+      "id": -31010,
+      "lat": 36.3687267,
+      "lng": 127.3425068,
+      "tags": {
+        "cnu:source": "field-report"
+      }
+    },
+    {
+      "id": -31011,
+      "lat": 36.3687296,
+      "lng": 127.3423393,
+      "tags": {
+        "cnu:source": "field-report"
+      }
+    },
+    {
+      "id": -31012,
+      "lat": 36.3687507,
+      "lng": 127.3421299,
+      "tags": {
+        "cnu:source": "field-report"
+      }
+    },
+    {
+      "id": -31013,
+      "lat": 36.3687688,
+      "lng": 127.3419739,
+      "tags": {
+        "cnu:source": "field-report"
+      }
+    },
+    {
+      "id": -31014,
+      "lat": 36.3687809,
+      "lng": 127.3418445,
+      "tags": {
+        "cnu:source": "field-report"
+      }
+    },
+    {
+      "id": -31015,
+      "lat": 36.3688114,
+      "lng": 127.3417492,
+      "tags": {
+        "cnu:source": "field-report"
+      }
+    },
+    {
+      "id": -31016,
+      "lat": 36.3688265,
+      "lng": 127.3416465,
+      "tags": {
+        "cnu:source": "field-report"
+      }
+    },
+    {
+      "id": -31017,
+      "lat": 36.3688833,
+      "lng": 127.3414706,
+      "tags": {
+        "cnu:source": "field-report"
+      }
+    },
+    {
+      "id": -31018,
+      "lat": 36.3687972,
+      "lng": 127.3414552,
+      "tags": {
+        "cnu:source": "field-report"
+      }
+    },
+    {
+      "id": -31019,
+      "lat": 36.3686835,
+      "lng": 127.3414246,
+      "tags": {
+        "cnu:source": "field-report"
+      }
+    },
+    {
+      "id": -31020,
+      "lat": 36.3685082,
+      "lng": 127.3413938,
+      "tags": {
+        "cnu:source": "field-report"
+      }
+    },
+    {
+      "id": -31021,
+      "lat": 36.3683237,
+      "lng": 127.3413745,
+      "tags": {
+        "cnu:source": "field-report"
+      }
+    },
+    {
+      "id": -31022,
+      "lat": 36.3681331,
+      "lng": 127.3413781,
+      "tags": {
+        "cnu:source": "field-report"
+      }
+    },
+    {
+      "id": -31023,
+      "lat": 36.3680009,
+      "lng": 127.341397,
+      "tags": {
+        "cnu:source": "field-report"
+      }
+    },
+    {
+      "id": -31024,
+      "lat": 36.3678871,
+      "lng": 127.3414007,
+      "tags": {
+        "cnu:source": "field-report"
+      }
+    },
+    {
+      "id": -31025,
+      "lat": 36.3678716,
+      "lng": 127.3412976,
+      "tags": {
+        "cnu:source": "field-report"
+      }
+    },
+    {
+      "id": -31026,
+      "lat": 36.3678654,
+      "lng": 127.341187,
+      "tags": {
+        "cnu:source": "field-report"
+      }
+    },
+    {
+      "id": -31027,
+      "lat": 36.3678622,
+      "lng": 127.3410687,
+      "tags": {
+        "cnu:source": "field-report"
+      }
+    }
+  ],
+  "extraWays": [
+    {
+      "id": -32001,
+      "nodes": [
+        12071705835,
+        -31001
+      ],
+      "tags": {
+        "highway": "footway",
+        "footway": "crossing",
+        "name": "약학대학 동쪽 교차로 횡단보도 (제보)",
+        "cnu:source": "field-report",
+        "cnu:geometry": "georeferenced-screenshot-trace",
+        "cnu:reported_at": "2026-11-30"
+      }
+    },
+    {
+      "id": -32002,
+      "nodes": [
+        -31001,
+        -31002,
+        -31003,
+        -31004,
+        -31005,
+        -31006
+      ],
+      "tags": {
+        "highway": "footway",
+        "footway": "sidewalk",
+        "name": "약학대학 남쪽 보도 (제보)",
+        "cnu:source": "field-report",
+        "cnu:geometry": "georeferenced-screenshot-trace",
+        "cnu:reported_at": "2026-11-30"
+      }
+    },
+    {
+      "id": -32003,
+      "nodes": [
+        -31006,
+        -31007
+      ],
+      "tags": {
+        "highway": "footway",
+        "footway": "crossing",
+        "name": "제1학생회관 북쪽 진입부 횡단보도 (제보)",
+        "cnu:source": "field-report",
+        "cnu:geometry": "georeferenced-screenshot-trace",
+        "cnu:reported_at": "2026-11-30"
+      }
+    },
+    {
+      "id": -32004,
+      "nodes": [
+        -31007,
+        -31008,
+        -31009
+      ],
+      "tags": {
+        "highway": "footway",
+        "footway": "sidewalk",
+        "name": "인문대학 북동쪽 남측 보도 (제보)",
+        "cnu:source": "field-report",
+        "cnu:geometry": "georeferenced-screenshot-trace",
+        "cnu:reported_at": "2026-11-30"
+      }
+    },
+    {
+      "id": -32005,
+      "nodes": [
+        -31009,
+        -31010
+      ],
+      "tags": {
+        "highway": "footway",
+        "footway": "crossing",
+        "name": "자연과학대학 서쪽 도로 접속부 횡단보도 (제보)",
+        "cnu:source": "field-report",
+        "cnu:geometry": "georeferenced-screenshot-trace",
+        "cnu:reported_at": "2026-11-30"
+      }
+    },
+    {
+      "id": -32006,
+      "nodes": [
+        -31010,
+        -31011,
+        -31012
+      ],
+      "tags": {
+        "highway": "footway",
+        "footway": "sidewalk",
+        "name": "인문대학 북쪽 남측 보도 (제보)",
+        "cnu:source": "field-report",
+        "cnu:geometry": "georeferenced-screenshot-trace",
+        "cnu:reported_at": "2026-11-30"
+      }
+    },
+    {
+      "id": -32007,
+      "nodes": [
+        -31012,
+        -31013
+      ],
+      "tags": {
+        "highway": "footway",
+        "footway": "crossing",
+        "name": "인문대학 북쪽 횡단보도 (제보)",
+        "cnu:source": "field-report",
+        "cnu:geometry": "georeferenced-screenshot-trace",
+        "cnu:reported_at": "2026-11-30"
+      }
+    },
+    {
+      "id": -32008,
+      "nodes": [
+        -31013,
+        -31014,
+        -31015,
+        -31016
+      ],
+      "tags": {
+        "highway": "footway",
+        "footway": "sidewalk",
+        "name": "공동실험실습관 앞 교차로 접근 보도 (제보)",
+        "cnu:source": "field-report",
+        "cnu:geometry": "georeferenced-screenshot-trace",
+        "cnu:reported_at": "2026-11-30"
+      }
+    },
+    {
+      "id": -32009,
+      "nodes": [
+        -31016,
+        -31017
+      ],
+      "tags": {
+        "highway": "footway",
+        "footway": "crossing",
+        "name": "공동실험실습관·인문대학 사이 횡단보도 (제보)",
+        "cnu:source": "field-report",
+        "cnu:geometry": "georeferenced-screenshot-trace",
+        "cnu:reported_at": "2026-11-30"
+      }
+    },
+    {
+      "id": -32010,
+      "nodes": [
+        -31017,
+        -31018,
+        -31019,
+        -31020,
+        -31021,
+        -31022,
+        -31023,
+        -31024
+      ],
+      "tags": {
+        "highway": "footway",
+        "footway": "sidewalk",
+        "name": "공동실험실습관 동쪽·인문대학 서쪽 도로의 서측 보도 (제보)",
+        "cnu:source": "field-report",
+        "cnu:geometry": "georeferenced-screenshot-trace",
+        "cnu:reported_at": "2026-11-30"
+      }
+    },
+    {
+      "id": -32011,
+      "nodes": [
+        -31024,
+        -31025,
+        -31026,
+        -31027
+      ],
+      "tags": {
+        "highway": "footway",
+        "footway": "sidewalk",
+        "name": "백마교양교육관 동쪽 접근로 · 평생교육원 쪽 (제보)",
+        "cnu:source": "field-report",
+        "cnu:geometry": "georeferenced-screenshot-trace",
+        "cnu:reported_at": "2026-11-30"
+      }
+    }
+  ],
+  "nodeOverrides": [
+    {
+      "id": 13947887429,
+      "tags": {
+        "cnu:wheelchair": "no",
+        "cnu:source": "field-report",
+        "cnu:reported_at": "2026-11-30"
+      }
+    }
+  ],
+  "observations": [
+    {
+      "wayId": 1530374670,
+      "from": 13947846795,
+      "to": 13947887402,
+      "kind": "no-sidewalk",
+      "note": [
+        "농대 건물 쪽 서비스도로: 사용자 표시에서 인도 없음.",
+        "Building-side service road: reported without a sidewalk."
+      ]
+    },
+    {
+      "wayId": 967460902,
+      "from": 13947887402,
+      "to": 13946093249,
+      "kind": "no-sidewalk",
+      "note": [
+        "농대 건물 쪽 서비스도로: 사용자 표시에서 인도 없음.",
+        "Building-side service road: reported without a sidewalk."
+      ]
+    },
+    {
+      "wayId": 967460902,
+      "from": 13946093249,
+      "to": 8950405614,
+      "kind": "no-sidewalk",
+      "note": [
+        "농대 건물 쪽 서비스도로: 사용자 표시에서 인도 없음.",
+        "Building-side service road: reported without a sidewalk."
+      ]
+    },
+    {
+      "wayId": 967460903,
+      "from": 8950405614,
+      "to": 13947887451,
+      "kind": "no-sidewalk",
+      "note": [
+        "농대 건물 쪽 서비스도로: 사용자 표시에서 인도 없음.",
+        "Building-side service road: reported without a sidewalk."
+      ]
+    },
+    {
+      "wayId": 967460903,
+      "from": 13947887451,
+      "to": 8950405615,
+      "kind": "no-sidewalk",
+      "note": [
+        "농대 건물 쪽 서비스도로: 사용자 표시에서 인도 없음.",
+        "Building-side service road: reported without a sidewalk."
+      ]
+    },
+    {
+      "wayId": 372930593,
+      "from": 8950405615,
+      "to": 4531933214,
+      "kind": "no-sidewalk",
+      "note": [
+        "농대 건물 쪽 서비스도로: 사용자 표시에서 인도 없음.",
+        "Building-side service road: reported without a sidewalk."
+      ]
+    },
+    {
+      "wayId": 1530374691,
+      "from": 4531933214,
+      "to": 13947887430,
+      "kind": "no-sidewalk",
+      "note": [
+        "농대 건물 쪽 서비스도로: 사용자 표시에서 인도 없음.",
+        "Building-side service road: reported without a sidewalk."
+      ]
+    },
+    {
+      "wayId": 1530374691,
+      "from": 13947887430,
+      "to": 4531933213,
+      "kind": "no-sidewalk",
+      "note": [
+        "농대 건물 쪽 서비스도로: 사용자 표시에서 인도 없음.",
+        "Building-side service road: reported without a sidewalk."
+      ]
+    },
+    {
+      "wayId": 1530374690,
+      "from": 4531933213,
+      "to": 8950405608,
+      "kind": "no-sidewalk",
+      "note": [
+        "농대 건물 쪽 서비스도로: 사용자 표시에서 인도 없음.",
+        "Building-side service road: reported without a sidewalk."
+      ]
+    },
+    {
+      "wayId": 1530374690,
+      "from": 8950405608,
+      "to": 13946110252,
+      "kind": "no-sidewalk",
+      "note": [
+        "농대 건물 쪽 서비스도로: 사용자 표시에서 인도 없음.",
+        "Building-side service road: reported without a sidewalk."
+      ]
+    },
+    {
+      "wayId": 1530374690,
+      "from": 13946110252,
+      "to": 352964341,
+      "kind": "no-sidewalk",
+      "note": [
+        "농대 건물 쪽 서비스도로: 사용자 표시에서 인도 없음.",
+        "Building-side service road: reported without a sidewalk."
+      ]
+    },
+    {
+      "wayId": 967460902,
+      "from": 13947887408,
+      "to": 8950405607,
+      "kind": "no-sidewalk",
+      "note": [
+        "농대 건물 쪽 서비스도로: 사용자 표시에서 인도 없음.",
+        "Building-side service road: reported without a sidewalk."
+      ]
+    },
+    {
+      "wayId": 967460902,
+      "from": 8950405607,
+      "to": 13947887418,
+      "kind": "no-sidewalk",
+      "note": [
+        "농대 건물 쪽 서비스도로: 사용자 표시에서 인도 없음.",
+        "Building-side service road: reported without a sidewalk."
+      ]
+    },
+    {
+      "wayId": 967460902,
+      "from": 13947887418,
+      "to": 8950405608,
+      "kind": "no-sidewalk",
+      "note": [
+        "농대 건물 쪽 서비스도로: 사용자 표시에서 인도 없음.",
+        "Building-side service road: reported without a sidewalk."
+      ]
+    },
+    {
+      "wayId": 1530374669,
+      "from": 13947846797,
+      "to": 13947846800,
+      "kind": "blocked",
+      "note": [
+        "안뜰 서쪽 막힌 통로 제보 · 공개지도 잠긴 게이트.",
+        "Blocked west courtyard passage reported; a locked gate is also mapped."
+      ]
+    },
+    {
+      "wayId": 1530374669,
+      "from": 13947846800,
+      "to": 13947887401,
+      "kind": "blocked",
+      "note": [
+        "안뜰 서쪽 막힌 통로 제보 · 공개지도 잠긴 게이트.",
+        "Blocked west courtyard passage reported; a locked gate is also mapped."
+      ]
+    },
+    {
+      "wayId": 1530374669,
+      "from": 13947887401,
+      "to": 13947846793,
+      "kind": "blocked",
+      "note": [
+        "안뜰 서쪽 막힌 통로 제보 · 공개지도 잠긴 게이트.",
+        "Blocked west courtyard passage reported; a locked gate is also mapped."
+      ]
+    },
+    {
+      "wayId": 1530178259,
+      "from": 13946110262,
+      "to": 13946110263,
+      "kind": "steep",
+      "note": [
+        "아리랑고개 농대 쪽 급경사 제보 · 경사 수치와 경계 미측정.",
+        "Steep slope reported on the Agriculture side of Arirang Pass; grade and limits are unmeasured."
+      ]
+    },
+    {
+      "wayId": 1530178259,
+      "from": 13946110263,
+      "to": 13946110264,
+      "kind": "steep",
+      "note": [
+        "아리랑고개 농대 쪽 급경사 제보 · 경사 수치와 경계 미측정.",
+        "Steep slope reported on the Agriculture side of Arirang Pass; grade and limits are unmeasured."
+      ]
+    },
+    {
+      "wayId": 1530178259,
+      "from": 13946110264,
+      "to": 13946110265,
+      "kind": "steep",
+      "note": [
+        "아리랑고개 농대 쪽 급경사 제보 · 경사 수치와 경계 미측정.",
+        "Steep slope reported on the Agriculture side of Arirang Pass; grade and limits are unmeasured."
+      ]
+    },
+    {
+      "wayId": 1530178260,
+      "from": 13946110262,
+      "to": 13946110285,
+      "kind": "steep",
+      "note": [
+        "농대 쪽 급경사 제보 구간에 인접한 접근 보도 · 경계 미측정.",
+        "Approach sidewalk adjacent to the reported steep Agriculture-side section; limits unmeasured."
+      ]
+    },
+    {
+      "wayId": 1530178260,
+      "from": 13946110285,
+      "to": 13946110286,
+      "kind": "steep",
+      "note": [
+        "농대 쪽 급경사 제보 구간에 인접한 접근 보도 · 경계 미측정.",
+        "Approach sidewalk adjacent to the reported steep Agriculture-side section; limits unmeasured."
+      ]
+    },
+    {
+      "wayId": 1530178260,
+      "from": 13946110286,
+      "to": 13946110287,
+      "kind": "steep",
+      "note": [
+        "농대 쪽 급경사 제보 구간에 인접한 접근 보도 · 경계 미측정.",
+        "Approach sidewalk adjacent to the reported steep Agriculture-side section; limits unmeasured."
+      ]
+    },
+    {
+      "wayId": 1530178260,
+      "from": 13946110287,
+      "to": 13946110288,
+      "kind": "steep",
+      "note": [
+        "농대 쪽 급경사 제보 구간에 인접한 접근 보도 · 경계 미측정.",
+        "Approach sidewalk adjacent to the reported steep Agriculture-side section; limits unmeasured."
+      ]
+    },
+    {
+      "wayId": 1530178260,
+      "from": 13946110288,
+      "to": 13946110289,
+      "kind": "steep",
+      "note": [
+        "농대 쪽 급경사 제보 구간에 인접한 접근 보도 · 경계 미측정.",
+        "Approach sidewalk adjacent to the reported steep Agriculture-side section; limits unmeasured."
+      ]
+    },
+    {
+      "wayId": 774632162,
+      "from": 352964327,
+      "to": 13946110294,
+      "kind": "steep",
+      "note": [
+        "농대 쪽 급경사 제보와 나란한 아리랑고개 차도 · 경사 수치 미측정.",
+        "Arirang carriageway parallel to the reported steep Agriculture-side section; grade unmeasured."
+      ]
+    },
+    {
+      "wayId": 774632162,
+      "from": 13946110294,
+      "to": 13946110293,
+      "kind": "steep",
+      "note": [
+        "농대 쪽 급경사 제보와 나란한 아리랑고개 차도 · 경사 수치 미측정.",
+        "Arirang carriageway parallel to the reported steep Agriculture-side section; grade unmeasured."
+      ]
+    },
+    {
+      "wayId": 774632162,
+      "from": 13946110293,
+      "to": 566882549,
+      "kind": "steep",
+      "note": [
+        "농대 쪽 급경사 제보와 나란한 아리랑고개 차도 · 경사 수치 미측정.",
+        "Arirang carriageway parallel to the reported steep Agriculture-side section; grade unmeasured."
+      ]
+    },
+    {
+      "wayId": 774632162,
+      "from": 566882549,
+      "to": 11900382441,
+      "kind": "steep",
+      "note": [
+        "농대 쪽 급경사 제보와 나란한 아리랑고개 차도 · 경사 수치 미측정.",
+        "Arirang carriageway parallel to the reported steep Agriculture-side section; grade unmeasured."
+      ]
+    },
+    {
+      "wayId": 774632162,
+      "from": 11900382441,
+      "to": 11900382442,
+      "kind": "steep",
+      "note": [
+        "농대 쪽 급경사 제보와 나란한 아리랑고개 차도 · 경사 수치 미측정.",
+        "Arirang carriageway parallel to the reported steep Agriculture-side section; grade unmeasured."
+      ]
+    },
+    {
+      "wayId": 774632162,
+      "from": 11900382442,
+      "to": 352964334,
+      "kind": "steep",
+      "note": [
+        "농대 쪽 급경사 제보와 나란한 아리랑고개 차도 · 경사 수치 미측정.",
+        "Arirang carriageway parallel to the reported steep Agriculture-side section; grade unmeasured."
+      ]
+    },
+    {
+      "wayId": 44667457,
+      "from": 566882532,
+      "to": 13951293233,
+      "kind": "no-sidewalk",
+      "note": [
+        "이 도로 북쪽은 인도 없음으로 표시되었습니다. 차도 중심선 대신 남쪽의 표시 경로를 이용합니다.",
+        "The north side is reported to have no sidewalk. Follow the traced south sidewalk, not this road centerline."
+      ]
+    },
+    {
+      "wayId": 44667457,
+      "from": 13951293233,
+      "to": 566882526,
+      "kind": "no-sidewalk",
+      "note": [
+        "이 도로 북쪽은 인도 없음으로 표시되었습니다. 차도 중심선 대신 남쪽의 표시 경로를 이용합니다.",
+        "The north side is reported to have no sidewalk. Follow the traced south sidewalk, not this road centerline."
+      ]
+    },
+    {
+      "wayId": 44667457,
+      "from": 566882526,
+      "to": 11230526265,
+      "kind": "no-sidewalk",
+      "note": [
+        "이 도로 북쪽은 인도 없음으로 표시되었습니다. 차도 중심선 대신 남쪽의 표시 경로를 이용합니다.",
+        "The north side is reported to have no sidewalk. Follow the traced south sidewalk, not this road centerline."
+      ]
+    },
+    {
+      "wayId": 44667457,
+      "from": 11230526265,
+      "to": 566882527,
+      "kind": "no-sidewalk",
+      "note": [
+        "이 도로 북쪽은 인도 없음으로 표시되었습니다. 차도 중심선 대신 남쪽의 표시 경로를 이용합니다.",
+        "The north side is reported to have no sidewalk. Follow the traced south sidewalk, not this road centerline."
+      ]
+    },
+    {
+      "wayId": 44667457,
+      "from": 566882527,
+      "to": 11899726651,
+      "kind": "no-sidewalk",
+      "note": [
+        "이 도로 북쪽은 인도 없음으로 표시되었습니다. 차도 중심선 대신 남쪽의 표시 경로를 이용합니다.",
+        "The north side is reported to have no sidewalk. Follow the traced south sidewalk, not this road centerline."
+      ]
+    },
+    {
+      "wayId": 44667457,
+      "from": 11899726651,
+      "to": 11899726648,
+      "kind": "no-sidewalk",
+      "note": [
+        "이 도로 북쪽은 인도 없음으로 표시되었습니다. 차도 중심선 대신 남쪽의 표시 경로를 이용합니다.",
+        "The north side is reported to have no sidewalk. Follow the traced south sidewalk, not this road centerline."
+      ]
+    },
+    {
+      "wayId": 44667457,
+      "from": 11899726648,
+      "to": 11899726649,
+      "kind": "no-sidewalk",
+      "note": [
+        "이 도로 북쪽은 인도 없음으로 표시되었습니다. 차도 중심선 대신 남쪽의 표시 경로를 이용합니다.",
+        "The north side is reported to have no sidewalk. Follow the traced south sidewalk, not this road centerline."
+      ]
+    },
+    {
+      "wayId": 44667457,
+      "from": 11899726649,
+      "to": 11899726650,
+      "kind": "no-sidewalk",
+      "note": [
+        "이 도로 북쪽은 인도 없음으로 표시되었습니다. 차도 중심선 대신 남쪽의 표시 경로를 이용합니다.",
+        "The north side is reported to have no sidewalk. Follow the traced south sidewalk, not this road centerline."
+      ]
+    },
+    {
+      "wayId": 44667457,
+      "from": 11899726650,
+      "to": 566882490,
+      "kind": "no-sidewalk",
+      "note": [
+        "이 도로 북쪽은 인도 없음으로 표시되었습니다. 차도 중심선 대신 남쪽의 표시 경로를 이용합니다.",
+        "The north side is reported to have no sidewalk. Follow the traced south sidewalk, not this road centerline."
+      ]
+    },
+    {
+      "wayId": 44667461,
+      "from": 566882481,
+      "to": 11899726536,
+      "kind": "no-sidewalk",
+      "note": [
+        "인문대학 쪽(동쪽)은 인도 없음으로 표시되었습니다. 공동실험실습관·평생교육원 쪽(서쪽) 표시 경로를 이용합니다.",
+        "The humanities/east side is reported to have no sidewalk. Use the west-side trace toward the laboratories/continuing education wing."
+      ]
+    },
+    {
+      "wayId": 44667461,
+      "from": 11899726536,
+      "to": 11899726537,
+      "kind": "no-sidewalk",
+      "note": [
+        "인문대학 쪽(동쪽)은 인도 없음으로 표시되었습니다. 공동실험실습관·평생교육원 쪽(서쪽) 표시 경로를 이용합니다.",
+        "The humanities/east side is reported to have no sidewalk. Use the west-side trace toward the laboratories/continuing education wing."
+      ]
+    },
+    {
+      "wayId": 44667461,
+      "from": 11899726537,
+      "to": 5763581175,
+      "kind": "no-sidewalk",
+      "note": [
+        "인문대학 쪽(동쪽)은 인도 없음으로 표시되었습니다. 공동실험실습관·평생교육원 쪽(서쪽) 표시 경로를 이용합니다.",
+        "The humanities/east side is reported to have no sidewalk. Use the west-side trace toward the laboratories/continuing education wing."
+      ]
+    },
+    {
+      "wayId": 44667461,
+      "from": 5763581175,
+      "to": 11899726492,
+      "kind": "no-sidewalk",
+      "note": [
+        "인문대학 쪽(동쪽)은 인도 없음으로 표시되었습니다. 공동실험실습관·평생교육원 쪽(서쪽) 표시 경로를 이용합니다.",
+        "The humanities/east side is reported to have no sidewalk. Use the west-side trace toward the laboratories/continuing education wing."
+      ]
+    },
+    {
+      "wayId": 44667461,
+      "from": 11899726492,
+      "to": 11899726493,
+      "kind": "no-sidewalk",
+      "note": [
+        "인문대학 쪽(동쪽)은 인도 없음으로 표시되었습니다. 공동실험실습관·평생교육원 쪽(서쪽) 표시 경로를 이용합니다.",
+        "The humanities/east side is reported to have no sidewalk. Use the west-side trace toward the laboratories/continuing education wing."
+      ]
+    },
+    {
+      "wayId": 44667461,
+      "from": 11899726493,
+      "to": 566882482,
+      "kind": "no-sidewalk",
+      "note": [
+        "인문대학 쪽(동쪽)은 인도 없음으로 표시되었습니다. 공동실험실습관·평생교육원 쪽(서쪽) 표시 경로를 이용합니다.",
+        "The humanities/east side is reported to have no sidewalk. Use the west-side trace toward the laboratories/continuing education wing."
+      ]
+    },
+    {
+      "wayId": 44667461,
+      "from": 566882482,
+      "to": 566882490,
+      "kind": "no-sidewalk",
+      "note": [
+        "인문대학 쪽(동쪽)은 인도 없음으로 표시되었습니다. 공동실험실습관·평생교육원 쪽(서쪽) 표시 경로를 이용합니다.",
+        "The humanities/east side is reported to have no sidewalk. Use the west-side trace toward the laboratories/continuing education wing."
+      ]
+    }
+  ],
+  "guides": [
+    {
+      "id": "e10-w10",
+      "title": [
+        "농대 1호관–백마교양교육관 제보 경로",
+        "Agriculture 1–Baekma reported route"
+      ],
+      "fromPlace": "E10-1",
+      "toPlace": "W10",
+      "edges": [
+        {
+          "wayId": 1530374663,
+          "from": 13947846783,
+          "to": 13947846784,
+          "side": [
+            "농대 1호관 안뜰의 제보 경사로 입구",
+            "The reported ramp entrance in Agriculture Building 1 courtyard"
+          ]
+        },
+        {
+          "wayId": 1530374669,
+          "from": 13947846784,
+          "to": 13947846798,
+          "side": [
+            "농대 1호관 안뜰 주차장 통로 · 차량과 공유하는 구간",
+            "Agriculture Building 1 courtyard passage, shared with vehicles"
+          ]
+        },
+        {
+          "wayId": 1530374669,
+          "from": 13947846798,
+          "to": 13947846799,
+          "side": [
+            "농대 1호관 안뜰 주차장 통로 · 차량과 공유하는 구간",
+            "Agriculture Building 1 courtyard passage, shared with vehicles"
+          ]
+        },
+        {
+          "wayId": 1530374669,
+          "from": 13947846799,
+          "to": 13947846797,
+          "side": [
+            "농대 1호관 안뜰 주차장 통로 · 차량과 공유하는 구간",
+            "Agriculture Building 1 courtyard passage, shared with vehicles"
+          ]
+        },
+        {
+          "wayId": 1530374668,
+          "from": 13947846797,
+          "to": 13947846796,
+          "side": [
+            "농대 1호관 안뜰 주차장 통로 · 차량과 공유하는 구간",
+            "Agriculture Building 1 courtyard passage, shared with vehicles"
+          ]
+        },
+        {
+          "wayId": 1530374667,
+          "from": 13947846796,
+          "to": 13947846794,
+          "side": [
+            "농대 1호관 안뜰 주차장 통로 · 차량과 공유하는 구간",
+            "Agriculture Building 1 courtyard passage, shared with vehicles"
+          ]
+        },
+        {
+          "wayId": 967460902,
+          "from": 13947846794,
+          "to": 13947887413,
+          "side": [
+            "농대 1호관 서쪽 외곽 통로 · 차량 진입도로 구간",
+            "The west side of Agriculture Building 1, along a vehicle access road"
+          ]
+        },
+        {
+          "wayId": 967460902,
+          "from": 13947887413,
+          "to": 8950405612,
+          "side": [
+            "농대 1호관 서쪽 외곽 통로 · 차량 진입도로 구간",
+            "The west side of Agriculture Building 1, along a vehicle access road"
+          ]
+        },
+        {
+          "wayId": 967460902,
+          "from": 8950405612,
+          "to": 8950405611,
+          "side": [
+            "농대 1호관 서쪽 외곽 통로 · 차량 진입도로 구간",
+            "The west side of Agriculture Building 1, along a vehicle access road"
+          ]
+        },
+        {
+          "wayId": 967460902,
+          "from": 8950405611,
+          "to": 8950405610,
+          "side": [
+            "농대 1호관 서쪽 외곽 통로 · 차량 진입도로 구간",
+            "The west side of Agriculture Building 1, along a vehicle access road"
+          ]
+        },
+        {
+          "wayId": 967460902,
+          "from": 8950405610,
+          "to": 8950405609,
+          "side": [
+            "농대 1호관 서쪽 외곽 통로 · 차량 진입도로 구간",
+            "The west side of Agriculture Building 1, along a vehicle access road"
+          ]
+        },
+        {
+          "wayId": 967460902,
+          "from": 8950405609,
+          "to": 13947887408,
+          "side": [
+            "농대 1호관 서쪽 외곽 통로 · 차량 진입도로 구간",
+            "The west side of Agriculture Building 1, along a vehicle access road"
+          ]
+        },
+        {
+          "wayId": 1530374674,
+          "from": 13947887408,
+          "to": 13946852083
+        },
+        {
+          "wayId": 1530256580,
+          "from": 13946852083,
+          "to": 13946852084
+        },
+        {
+          "wayId": 1530256580,
+          "from": 13946852084,
+          "to": 13946852085
+        },
+        {
+          "wayId": 1530256581,
+          "from": 13946852085,
+          "to": 13946852082,
+          "side": [
+            "농대 운동장 쪽(도로 남서쪽) 보도",
+            "The sidewalk on the field side, southwest of the road"
+          ]
+        },
+        {
+          "wayId": 1530256577,
+          "from": 13946852082,
+          "to": 13946123495,
+          "side": [
+            "농대 운동장 쪽(도로 남서쪽) 보도",
+            "The sidewalk on the field side, southwest of the road"
+          ]
+        },
+        {
+          "wayId": 1530256579,
+          "from": 13946123495,
+          "to": 13946852081,
+          "side": [
+            "농대 운동장 쪽(도로 남서쪽) 보도",
+            "The sidewalk on the field side, southwest of the road"
+          ]
+        },
+        {
+          "wayId": 1530179514,
+          "from": 13946852081,
+          "to": 13946123496
+        },
+        {
+          "wayId": 1530179514,
+          "from": 13946123496,
+          "to": 13946852080
+        },
+        {
+          "wayId": 1530256578,
+          "from": 13946852080,
+          "to": 13946123494,
+          "side": [
+            "농대 서쪽 삼거리의 횡단보도 사이 모서리",
+            "The corner between crossings west of Agriculture Building 1"
+          ]
+        },
+        {
+          "wayId": 1530179513,
+          "from": 13946123494,
+          "to": 13947146228,
+          "side": [
+            "농대 서쪽 삼거리의 횡단보도 사이 모서리",
+            "The corner between crossings west of Agriculture Building 1"
+          ]
+        },
+        {
+          "wayId": 1530179513,
+          "from": 13947146228,
+          "to": 13946110290,
+          "side": [
+            "농대 서쪽 삼거리의 횡단보도 사이 모서리",
+            "The corner between crossings west of Agriculture Building 1"
+          ]
+        },
+        {
+          "wayId": 1530178261,
+          "from": 13946110290,
+          "to": 13946110291
+        },
+        {
+          "wayId": 1530178261,
+          "from": 13946110291,
+          "to": 13947146217
+        },
+        {
+          "wayId": 1530178261,
+          "from": 13947146217,
+          "to": 13946110289
+        },
+        {
+          "wayId": 1530178260,
+          "from": 13946110289,
+          "to": 13946110288,
+          "side": [
+            "아리랑고개 도로 바깥쪽의 보행 통로",
+            "The pedestrian path along the outer side of Arirang Pass Road"
+          ]
+        },
+        {
+          "wayId": 1530178260,
+          "from": 13946110288,
+          "to": 13946110287,
+          "side": [
+            "아리랑고개 도로 바깥쪽의 보행 통로",
+            "The pedestrian path along the outer side of Arirang Pass Road"
+          ]
+        },
+        {
+          "wayId": 1530178260,
+          "from": 13946110287,
+          "to": 13946110286,
+          "side": [
+            "아리랑고개 도로 바깥쪽의 보행 통로",
+            "The pedestrian path along the outer side of Arirang Pass Road"
+          ]
+        },
+        {
+          "wayId": 1530178260,
+          "from": 13946110286,
+          "to": 13946110285,
+          "side": [
+            "아리랑고개 도로 바깥쪽의 보행 통로",
+            "The pedestrian path along the outer side of Arirang Pass Road"
+          ]
+        },
+        {
+          "wayId": 1530178260,
+          "from": 13946110285,
+          "to": 13946110262,
+          "side": [
+            "아리랑고개 도로 바깥쪽의 보행 통로",
+            "The pedestrian path along the outer side of Arirang Pass Road"
+          ]
+        },
+        {
+          "wayId": 1530178259,
+          "from": 13946110262,
+          "to": 13946110263,
+          "side": [
+            "아리랑고개 도로 바깥쪽의 보행 통로",
+            "The pedestrian path along the outer side of Arirang Pass Road"
+          ]
+        },
+        {
+          "wayId": 1530178259,
+          "from": 13946110263,
+          "to": 13946110264,
+          "side": [
+            "아리랑고개 도로 바깥쪽의 보행 통로",
+            "The pedestrian path along the outer side of Arirang Pass Road"
+          ]
+        },
+        {
+          "wayId": 1530178259,
+          "from": 13946110264,
+          "to": 13946110265,
+          "side": [
+            "아리랑고개 도로 바깥쪽의 보행 통로",
+            "The pedestrian path along the outer side of Arirang Pass Road"
+          ]
+        },
+        {
+          "wayId": 1530178259,
+          "from": 13946110265,
+          "to": 13946110266,
+          "side": [
+            "아리랑고개 도로 바깥쪽의 보행 통로",
+            "The pedestrian path along the outer side of Arirang Pass Road"
+          ]
+        },
+        {
+          "wayId": 1530178259,
+          "from": 13946110266,
+          "to": 13946110267,
+          "side": [
+            "아리랑고개 도로 바깥쪽의 보행 통로",
+            "The pedestrian path along the outer side of Arirang Pass Road"
+          ]
+        },
+        {
+          "wayId": 1530178259,
+          "from": 13946110267,
+          "to": 13946110268,
+          "side": [
+            "아리랑고개 도로 바깥쪽의 보행 통로",
+            "The pedestrian path along the outer side of Arirang Pass Road"
+          ]
+        },
+        {
+          "wayId": 1530178259,
+          "from": 13946110268,
+          "to": 13946110269,
+          "side": [
+            "아리랑고개 도로 바깥쪽의 보행 통로",
+            "The pedestrian path along the outer side of Arirang Pass Road"
+          ]
+        },
+        {
+          "wayId": 1530178259,
+          "from": 13946110269,
+          "to": 13946110270,
+          "side": [
+            "아리랑고개 도로 바깥쪽의 보행 통로",
+            "The pedestrian path along the outer side of Arirang Pass Road"
+          ]
+        },
+        {
+          "wayId": 1530178259,
+          "from": 13946110270,
+          "to": 13946110271,
+          "side": [
+            "아리랑고개 도로 바깥쪽의 보행 통로",
+            "The pedestrian path along the outer side of Arirang Pass Road"
+          ]
+        },
+        {
+          "wayId": 1530178259,
+          "from": 13946110271,
+          "to": 13946110272,
+          "side": [
+            "아리랑고개 도로 바깥쪽의 보행 통로",
+            "The pedestrian path along the outer side of Arirang Pass Road"
+          ]
+        },
+        {
+          "wayId": 1530178259,
+          "from": 13946110272,
+          "to": 13946110273,
+          "side": [
+            "아리랑고개 도로 바깥쪽의 보행 통로",
+            "The pedestrian path along the outer side of Arirang Pass Road"
+          ]
+        },
+        {
+          "wayId": 1530178259,
+          "from": 13946110273,
+          "to": 13946110274,
+          "side": [
+            "아리랑고개 도로 바깥쪽의 보행 통로",
+            "The pedestrian path along the outer side of Arirang Pass Road"
+          ]
+        },
+        {
+          "wayId": 1530178259,
+          "from": 13946110274,
+          "to": 13946110275,
+          "side": [
+            "아리랑고개 도로 바깥쪽의 보행 통로",
+            "The pedestrian path along the outer side of Arirang Pass Road"
+          ]
+        },
+        {
+          "wayId": 1530178259,
+          "from": 13946110275,
+          "to": 13946110276,
+          "side": [
+            "아리랑고개 도로 바깥쪽의 보행 통로",
+            "The pedestrian path along the outer side of Arirang Pass Road"
+          ]
+        },
+        {
+          "wayId": 1530178259,
+          "from": 13946110276,
+          "to": 13946110277,
+          "side": [
+            "아리랑고개 도로 바깥쪽의 보행 통로",
+            "The pedestrian path along the outer side of Arirang Pass Road"
+          ]
+        },
+        {
+          "wayId": 1530178259,
+          "from": 13946110277,
+          "to": 13946110278,
+          "side": [
+            "아리랑고개 도로 바깥쪽의 보행 통로",
+            "The pedestrian path along the outer side of Arirang Pass Road"
+          ]
+        },
+        {
+          "wayId": 1530178259,
+          "from": 13946110278,
+          "to": 13946110279,
+          "side": [
+            "아리랑고개 도로 바깥쪽의 보행 통로",
+            "The pedestrian path along the outer side of Arirang Pass Road"
+          ]
+        },
+        {
+          "wayId": 1530178259,
+          "from": 13946110279,
+          "to": 13946110280,
+          "side": [
+            "아리랑고개 도로 바깥쪽의 보행 통로",
+            "The pedestrian path along the outer side of Arirang Pass Road"
+          ]
+        },
+        {
+          "wayId": 1530178259,
+          "from": 13946110280,
+          "to": 13946110281,
+          "side": [
+            "아리랑고개 도로 바깥쪽의 보행 통로",
+            "The pedestrian path along the outer side of Arirang Pass Road"
+          ]
+        },
+        {
+          "wayId": 1530178259,
+          "from": 13946110281,
+          "to": 13946110300,
+          "side": [
+            "아리랑고개 도로 바깥쪽의 보행 통로",
+            "The pedestrian path along the outer side of Arirang Pass Road"
+          ]
+        },
+        {
+          "wayId": 1530178259,
+          "from": 13946110300,
+          "to": 13946110282,
+          "side": [
+            "아리랑고개 도로 바깥쪽의 보행 통로",
+            "The pedestrian path along the outer side of Arirang Pass Road"
+          ]
+        },
+        {
+          "wayId": 1530178259,
+          "from": 13946110282,
+          "to": 13946110283,
+          "side": [
+            "아리랑고개 도로 바깥쪽의 보행 통로",
+            "The pedestrian path along the outer side of Arirang Pass Road"
+          ]
+        },
+        {
+          "wayId": 1530178259,
+          "from": 13946110283,
+          "to": 13946852062,
+          "side": [
+            "아리랑고개 도로 바깥쪽의 보행 통로",
+            "The pedestrian path along the outer side of Arirang Pass Road"
+          ]
+        },
+        {
+          "wayId": 1530256573,
+          "from": 13946852062,
+          "to": 13946852061
+        },
+        {
+          "wayId": 1530256573,
+          "from": 13946852061,
+          "to": 13946110297
+        },
+        {
+          "wayId": 1530256572,
+          "from": 13946110297,
+          "to": 13946110296,
+          "side": [
+            "도서관 쪽(도로 북쪽) 보도",
+            "The sidewalk on the library side, north of the road"
+          ]
+        },
+        {
+          "wayId": 1530256572,
+          "from": 13946110296,
+          "to": 13946852063,
+          "side": [
+            "도서관 쪽(도로 북쪽) 보도",
+            "The sidewalk on the library side, north of the road"
+          ]
+        },
+        {
+          "wayId": 1530256572,
+          "from": 13946852063,
+          "to": 13946110295,
+          "side": [
+            "도서관 쪽(도로 북쪽) 보도",
+            "The sidewalk on the library side, north of the road"
+          ]
+        },
+        {
+          "wayId": 1530179515,
+          "from": 13946110295,
+          "to": 13946123498
+        },
+        {
+          "wayId": 1530179515,
+          "from": 13946123498,
+          "to": 13946123497
+        },
+        {
+          "wayId": 1530750261,
+          "from": 13946123497,
+          "to": 13951293285,
+          "side": [
+            "도서관 쪽(도로 북쪽) 보도",
+            "The sidewalk on the library side, north of the road"
+          ]
+        },
+        {
+          "wayId": 1530750261,
+          "from": 13951293285,
+          "to": 13951293288,
+          "side": [
+            "도서관 쪽(도로 북쪽) 보도",
+            "The sidewalk on the library side, north of the road"
+          ]
+        },
+        {
+          "wayId": 1530750261,
+          "from": 13951293288,
+          "to": 13951293270,
+          "side": [
+            "도서관 쪽(도로 북쪽) 보도",
+            "The sidewalk on the library side, north of the road"
+          ]
+        },
+        {
+          "wayId": 1530750261,
+          "from": 13951293270,
+          "to": 13951293271,
+          "side": [
+            "도서관 쪽(도로 북쪽) 보도",
+            "The sidewalk on the library side, north of the road"
+          ]
+        },
+        {
+          "wayId": 1530750261,
+          "from": 13951293271,
+          "to": 13951293280,
+          "side": [
+            "도서관 쪽(도로 북쪽) 보도",
+            "The sidewalk on the library side, north of the road"
+          ]
+        },
+        {
+          "wayId": 1530750266,
+          "from": 13951293280,
+          "to": 13951293283,
+          "side": [
+            "도서관 앞 삼거리의 신호횡단보도 진입",
+            "The signal-controlled crossing approach at the library junction"
+          ]
+        },
+        {
+          "wayId": 1530750265,
+          "from": 13951293283,
+          "to": 13951293282
+        },
+        {
+          "wayId": 1530750265,
+          "from": 13951293282,
+          "to": 13951293284
+        },
+        {
+          "wayId": 1530750267,
+          "from": 13951293284,
+          "to": 13951293281,
+          "side": [
+            "본부 쪽(중앙 도로 동쪽) 보도",
+            "The sidewalk on the administration-building side, east of the central road"
+          ]
+        },
+        {
+          "wayId": 1530744252,
+          "from": 13951293281,
+          "to": 13951238733,
+          "side": [
+            "본부 쪽(중앙 도로 동쪽) 보도",
+            "The sidewalk on the administration-building side, east of the central road"
+          ]
+        },
+        {
+          "wayId": 1530744252,
+          "from": 13951238733,
+          "to": 13951238732,
+          "side": [
+            "본부 쪽(중앙 도로 동쪽) 보도",
+            "The sidewalk on the administration-building side, east of the central road"
+          ]
+        },
+        {
+          "wayId": 1530744252,
+          "from": 13951238732,
+          "to": 13951293242,
+          "side": [
+            "본부 쪽(중앙 도로 동쪽) 보도",
+            "The sidewalk on the administration-building side, east of the central road"
+          ]
+        },
+        {
+          "wayId": 1530744252,
+          "from": 13951293242,
+          "to": 13951238731,
+          "side": [
+            "본부 쪽(중앙 도로 동쪽) 보도",
+            "The sidewalk on the administration-building side, east of the central road"
+          ]
+        },
+        {
+          "wayId": 1530744253,
+          "from": 13951238731,
+          "to": 13951238730,
+          "side": [
+            "본부 쪽(중앙 도로 동쪽) 보도",
+            "The sidewalk on the administration-building side, east of the central road"
+          ]
+        },
+        {
+          "wayId": 1530744251,
+          "from": 13951238730,
+          "to": 13951238729
+        },
+        {
+          "wayId": 1530744250,
+          "from": 13951238729,
+          "to": 13951238726,
+          "side": [
+            "본부 쪽(중앙 도로 동쪽) 보도",
+            "The sidewalk on the administration-building side, east of the central road"
+          ]
+        },
+        {
+          "wayId": 1530744249,
+          "from": 13951238726,
+          "to": 13951238727,
+          "side": [
+            "대학본부 앞 교차로 · 동쪽 횡단보도",
+            "East crossing at the administration junction"
+          ]
+        },
+        {
+          "wayId": 1530744249,
+          "from": 13951238727,
+          "to": 13951238728,
+          "side": [
+            "대학본부 앞 교차로 · 동쪽 횡단보도",
+            "East crossing at the administration junction"
+          ]
+        },
+        {
+          "wayId": 1530744248,
+          "from": 13951238728,
+          "to": 13951293246,
+          "side": [
+            "교차로 남동쪽 모퉁이",
+            "Southeast corner of the junction"
+          ]
+        },
+        {
+          "wayId": 1530750247,
+          "from": 13951293246,
+          "to": 13951293249
+        },
+        {
+          "wayId": 1530750245,
+          "from": 13951293249,
+          "to": 13951293247,
+          "side": [
+            "교차로 남쪽 횡단보도",
+            "South crossing of the junction"
+          ]
+        },
+        {
+          "wayId": 1530750245,
+          "from": 13951293247,
+          "to": 13951293248,
+          "side": [
+            "교차로 남쪽 횡단보도",
+            "South crossing of the junction"
+          ]
+        },
+        {
+          "wayId": 1530750246,
+          "from": 13951293248,
+          "to": 12071705834
+        },
+        {
+          "wayId": 1303494822,
+          "from": 12071705834,
+          "to": 12071705835,
+          "side": [
+            "동서 도로의 남쪽 보도 · 공과대학 쪽",
+            "South sidewalk of the east–west road, engineering side"
+          ]
+        },
+        {
+          "wayId": -32001,
+          "from": 12071705835,
+          "to": -31001,
+          "side": [
+            "사용자 민트색 표시 횡단보도 · 위치는 지도 표시 기준",
+            "User-reported crosswalk; position follows the annotated map"
+          ]
+        },
+        {
+          "wayId": -32002,
+          "from": -31001,
+          "to": -31002,
+          "side": [
+            "동서 도로 남쪽 보도 · 인문대학/제1학생회관 쪽",
+            "South sidewalk of the east–west road, humanities/student center side"
+          ]
+        },
+        {
+          "wayId": -32002,
+          "from": -31002,
+          "to": -31003,
+          "side": [
+            "동서 도로 남쪽 보도 · 인문대학/제1학생회관 쪽",
+            "South sidewalk of the east–west road, humanities/student center side"
+          ]
+        },
+        {
+          "wayId": -32002,
+          "from": -31003,
+          "to": -31004,
+          "side": [
+            "동서 도로 남쪽 보도 · 인문대학/제1학생회관 쪽",
+            "South sidewalk of the east–west road, humanities/student center side"
+          ]
+        },
+        {
+          "wayId": -32002,
+          "from": -31004,
+          "to": -31005,
+          "side": [
+            "동서 도로 남쪽 보도 · 인문대학/제1학생회관 쪽",
+            "South sidewalk of the east–west road, humanities/student center side"
+          ]
+        },
+        {
+          "wayId": -32002,
+          "from": -31005,
+          "to": -31006,
+          "side": [
+            "동서 도로 남쪽 보도 · 인문대학/제1학생회관 쪽",
+            "South sidewalk of the east–west road, humanities/student center side"
+          ]
+        },
+        {
+          "wayId": -32003,
+          "from": -31006,
+          "to": -31007,
+          "side": [
+            "사용자 민트색 표시 횡단보도 · 위치는 지도 표시 기준",
+            "User-reported crosswalk; position follows the annotated map"
+          ]
+        },
+        {
+          "wayId": -32004,
+          "from": -31007,
+          "to": -31008,
+          "side": [
+            "동서 도로 남쪽 보도 · 인문대학/제1학생회관 쪽",
+            "South sidewalk of the east–west road, humanities/student center side"
+          ]
+        },
+        {
+          "wayId": -32004,
+          "from": -31008,
+          "to": -31009,
+          "side": [
+            "동서 도로 남쪽 보도 · 인문대학/제1학생회관 쪽",
+            "South sidewalk of the east–west road, humanities/student center side"
+          ]
+        },
+        {
+          "wayId": -32005,
+          "from": -31009,
+          "to": -31010,
+          "side": [
+            "사용자 민트색 표시 횡단보도 · 위치는 지도 표시 기준",
+            "User-reported crosswalk; position follows the annotated map"
+          ]
+        },
+        {
+          "wayId": -32006,
+          "from": -31010,
+          "to": -31011,
+          "side": [
+            "동서 도로 남쪽 보도 · 인문대학/제1학생회관 쪽",
+            "South sidewalk of the east–west road, humanities/student center side"
+          ]
+        },
+        {
+          "wayId": -32006,
+          "from": -31011,
+          "to": -31012,
+          "side": [
+            "동서 도로 남쪽 보도 · 인문대학/제1학생회관 쪽",
+            "South sidewalk of the east–west road, humanities/student center side"
+          ]
+        },
+        {
+          "wayId": -32007,
+          "from": -31012,
+          "to": -31013,
+          "side": [
+            "사용자 민트색 표시 횡단보도 · 위치는 지도 표시 기준",
+            "User-reported crosswalk; position follows the annotated map"
+          ]
+        },
+        {
+          "wayId": -32008,
+          "from": -31013,
+          "to": -31014,
+          "side": [
+            "동서 도로 남쪽 보도 · 인문대학/제1학생회관 쪽",
+            "South sidewalk of the east–west road, humanities/student center side"
+          ]
+        },
+        {
+          "wayId": -32008,
+          "from": -31014,
+          "to": -31015,
+          "side": [
+            "동서 도로 남쪽 보도 · 인문대학/제1학생회관 쪽",
+            "South sidewalk of the east–west road, humanities/student center side"
+          ]
+        },
+        {
+          "wayId": -32008,
+          "from": -31015,
+          "to": -31016,
+          "side": [
+            "동서 도로 남쪽 보도 · 인문대학/제1학생회관 쪽",
+            "South sidewalk of the east–west road, humanities/student center side"
+          ]
+        },
+        {
+          "wayId": -32009,
+          "from": -31016,
+          "to": -31017,
+          "side": [
+            "사용자 민트색 표시 횡단보도 · 위치는 지도 표시 기준",
+            "User-reported crosswalk; position follows the annotated map"
+          ]
+        },
+        {
+          "wayId": -32010,
+          "from": -31017,
+          "to": -31018,
+          "side": [
+            "남북 도로 서쪽 보도 · 공동실험실습관/평생교육원 쪽",
+            "West sidewalk of the north–south road, laboratories/continuing education side"
+          ]
+        },
+        {
+          "wayId": -32010,
+          "from": -31018,
+          "to": -31019,
+          "side": [
+            "남북 도로 서쪽 보도 · 공동실험실습관/평생교육원 쪽",
+            "West sidewalk of the north–south road, laboratories/continuing education side"
+          ]
+        },
+        {
+          "wayId": -32010,
+          "from": -31019,
+          "to": -31020,
+          "side": [
+            "남북 도로 서쪽 보도 · 공동실험실습관/평생교육원 쪽",
+            "West sidewalk of the north–south road, laboratories/continuing education side"
+          ]
+        },
+        {
+          "wayId": -32010,
+          "from": -31020,
+          "to": -31021,
+          "side": [
+            "남북 도로 서쪽 보도 · 공동실험실습관/평생교육원 쪽",
+            "West sidewalk of the north–south road, laboratories/continuing education side"
+          ]
+        },
+        {
+          "wayId": -32010,
+          "from": -31021,
+          "to": -31022,
+          "side": [
+            "남북 도로 서쪽 보도 · 공동실험실습관/평생교육원 쪽",
+            "West sidewalk of the north–south road, laboratories/continuing education side"
+          ]
+        },
+        {
+          "wayId": -32010,
+          "from": -31022,
+          "to": -31023,
+          "side": [
+            "남북 도로 서쪽 보도 · 공동실험실습관/평생교육원 쪽",
+            "West sidewalk of the north–south road, laboratories/continuing education side"
+          ]
+        },
+        {
+          "wayId": -32010,
+          "from": -31023,
+          "to": -31024,
+          "side": [
+            "남북 도로 서쪽 보도 · 공동실험실습관/평생교육원 쪽",
+            "West sidewalk of the north–south road, laboratories/continuing education side"
+          ]
+        },
+        {
+          "wayId": -32011,
+          "from": -31024,
+          "to": -31025,
+          "side": [
+            "백마교양교육관 동쪽 접근로 · 평생교육원 쪽",
+            "East approach to Baekma, continuing education wing"
+          ]
+        },
+        {
+          "wayId": -32011,
+          "from": -31025,
+          "to": -31026,
+          "side": [
+            "백마교양교육관 동쪽 접근로 · 평생교육원 쪽",
+            "East approach to Baekma, continuing education wing"
+          ]
+        },
+        {
+          "wayId": -32011,
+          "from": -31026,
+          "to": -31027,
+          "side": [
+            "백마교양교육관 동쪽 접근로 · 평생교육원 쪽",
+            "East approach to Baekma, continuing education wing"
+          ]
+        }
+      ]
+    }
+  ],
+  "mapNotes": [
+    {
+      "id": "e10-ramp",
+      "kind": "ramp",
+      "point": {
+        "lat": 36.3692873,
+        "lng": 127.3524569
+      },
+      "label": [
+        "농대 안뜰 경사로 · 제보 ⑤",
+        "Agriculture courtyard ramp · reported ⑤"
+      ],
+      "detail": [
+        "사진의 ⑤와 같은 위치입니다. 기존 목록에서는 출입구 2였으며, 경사도·문턱·통로 폭은 미측정입니다.",
+        "This is ⑤ on the supplied map, previously entrance 2 in the list. Slope, thresholds and passage width are unmeasured."
+      ]
+    },
+    {
+      "id": "e10-locked",
+      "kind": "blocked",
+      "point": {
+        "lat": 36.3694447,
+        "lng": 127.352148
+      },
+      "label": [
+        "안뜰 서쪽 연결 통로 막힘",
+        "West courtyard connection blocked"
+      ],
+      "detail": [
+        "막힘으로 표시한 통로입니다. 공개지도에도 잠긴 게이트가 등록돼 있어 경로에서 제외합니다. 안뜰 북쪽 연결 길을 이용합니다.",
+        "The supplied map marks this connection as blocked; OSM also records a locked gate. Routes use the north courtyard connection."
+      ]
+    },
+    {
+      "id": "arirang-steep",
+      "kind": "steep",
+      "point": {
+        "lat": 36.3691743,
+        "lng": 127.3503903
+      },
+      "label": [
+        "아리랑고개 농대 쪽 · 급경사 제보",
+        "Agriculture side of Arirang Pass · steep slope reported"
+      ],
+      "detail": [
+        "사용자가 급경사로 표시한 구간입니다. 정확한 경사율·시작과 끝의 경계는 측정하지 않았습니다. 급경사 피하기를 켜면 해당 제보 구간을 제외합니다.",
+        "Reported as steep. The gradient and exact boundaries have not been measured. Steep-slope avoidance excludes the reported section."
+      ]
+    },
+    {
+      "id": "e10-east-no-sidewalk",
+      "kind": "no-sidewalk",
+      "point": {
+        "lat": 36.369221,
+        "lng": 127.3525801
+      },
+      "label": [
+        "농대 동쪽 · 인도 없음 제보",
+        "East of Agriculture · no sidewalk reported"
+      ],
+      "detail": [
+        "사진에서 파랗게 그린 건물 쪽 서비스도로는 인도가 없다고 제보받았습니다. 해당 차도 중심선 경유를 제외합니다. 더 바깥의 별도 보도 유무까지 단정한 표시는 아닙니다.",
+        "The building-side service road drawn in blue was reported to lack a sidewalk. These carriageway segments are excluded, without assuming the outer separate footway is absent."
+      ]
+    },
+    {
+      "id": "w10-east-approach",
+      "kind": "approach",
+      "point": {
+        "lat": 36.3679183,
+        "lng": 127.3410425
+      },
+      "label": [
+        "교양관 동쪽 접근 · 평생교육원 쪽",
+        "Baekma east approach · Lifelong Education side"
+      ],
+      "detail": [
+        "제보된 빨간 선은 이 동쪽 면으로 접근합니다. 지도에 표시된 출입구와 제보 경로 끝 사이 약 7m는 연결 확인이 필요해 경로선에 포함하지 않았습니다.",
+        "The supplied red line approaches this east side. The roughly 7 m gap between the traced endpoint and the mapped entrance is unverified and is not drawn as a route."
+      ]
+    },
+    {
+      "id": "north-no-sidewalk",
+      "kind": "no-sidewalk",
+      "point": {
+        "lat": 36.3687808,
+        "lng": 127.3440827
+      },
+      "coordinates": [
+        {
+          "lat": 36.3689909,
+          "lng": 127.3416179
+        },
+        {
+          "lat": 36.3689544,
+          "lng": 127.3420671
+        },
+        {
+          "lat": 36.3688993,
+          "lng": 127.3425048
+        },
+        {
+          "lat": 36.3688908,
+          "lng": 127.3430116
+        },
+        {
+          "lat": 36.3688358,
+          "lng": 127.3435759
+        },
+        {
+          "lat": 36.3687808,
+          "lng": 127.3440827
+        },
+        {
+          "lat": 36.3687444,
+          "lng": 127.344601
+        },
+        {
+          "lat": 36.368708,
+          "lng": 127.3451078
+        },
+        {
+          "lat": 36.3686339,
+          "lng": 127.3453035
+        },
+        {
+          "lat": 36.3685786,
+          "lng": 127.3456375
+        }
+      ],
+      "label": [
+        "북쪽에는 인도 없음 · 남쪽 보도 이용",
+        "No sidewalk on north side; use south sidewalk"
+      ],
+      "detail": [
+        "파란 표시는 인도가 없는 쪽입니다. 반대편 빨간 경로와 표시된 횡단 구간을 이용하도록 반영했습니다. 손그림 표시를 옮긴 위치로 현장 측량 좌표는 아닙니다.",
+        "Blue marks the side reported without a sidewalk. Routing follows the opposite red path and marked crossings. The display is traced from a hand annotation, not surveyed coordinates."
+      ]
+    },
+    {
+      "id": "humanities-side-no-sidewalk",
+      "kind": "no-sidewalk",
+      "point": {
+        "lat": 36.3682098,
+        "lng": 127.3415937
+      },
+      "coordinates": [
+        {
+          "lat": 36.3688235,
+          "lng": 127.3416061
+        },
+        {
+          "lat": 36.3684795,
+          "lng": 127.3416057
+        },
+        {
+          "lat": 36.3682098,
+          "lng": 127.3415937
+        },
+        {
+          "lat": 36.3679959,
+          "lng": 127.3415704
+        }
+      ],
+      "label": [
+        "인문대학 쪽에는 인도 없음 · 서쪽 보도 이용",
+        "No sidewalk on humanities side; use west sidewalk"
+      ],
+      "detail": [
+        "파란 표시는 인도가 없는 쪽입니다. 반대편 빨간 경로와 표시된 횡단 구간을 이용하도록 반영했습니다. 손그림 표시를 옮긴 위치로 현장 측량 좌표는 아닙니다.",
+        "Blue marks the side reported without a sidewalk. Routing follows the opposite red path and marked crossings. The display is traced from a hand annotation, not surveyed coordinates."
+      ]
+    },
+    {
+      "id": "crossing-1530374669",
+      "kind": "crossing",
+      "point": {
+        "lat": 36.3694088,
+        "lng": 127.3522849
+      },
+      "label": [
+        "경로의 횡단 구간",
+        "Crossing on the reported route"
+      ],
+      "detail": [
+        "제보 경로와 맞춘 공개지도의 횡단 연결입니다. 모든 횡단 구간의 노면 표시·신호가 확인된 것은 아니며, 현장 상태를 확인해야 합니다.",
+        "A public-map crossing connection along the reported route. Road markings and signals have not been confirmed for every crossing."
+      ]
+    },
+    {
+      "id": "crossing-1530374674",
+      "kind": "crossing",
+      "point": {
+        "lat": 36.3692661,
+        "lng": 127.3518528
+      },
+      "label": [
+        "경로의 횡단 구간",
+        "Crossing on the reported route"
+      ],
+      "detail": [
+        "제보 경로와 맞춘 공개지도의 횡단 연결입니다. 모든 횡단 구간의 노면 표시·신호가 확인된 것은 아니며, 현장 상태를 확인해야 합니다.",
+        "A public-map crossing connection along the reported route. Road markings and signals have not been confirmed for every crossing."
+      ]
+    },
+    {
+      "id": "crossing-1530256580",
+      "kind": "crossing",
+      "point": {
+        "lat": 36.3691625,
+        "lng": 127.3517728
+      },
+      "label": [
+        "경로의 횡단 구간",
+        "Crossing on the reported route"
+      ],
+      "detail": [
+        "제보 경로와 맞춘 공개지도의 횡단 연결입니다. 모든 횡단 구간의 노면 표시·신호가 확인된 것은 아니며, 현장 상태를 확인해야 합니다.",
+        "A public-map crossing connection along the reported route. Road markings and signals have not been confirmed for every crossing."
+      ]
+    },
+    {
+      "id": "crossing-1530179514",
+      "kind": "crossing",
+      "point": {
+        "lat": 36.3693656,
+        "lng": 127.3513772
+      },
+      "label": [
+        "경로의 횡단 구간",
+        "Crossing on the reported route"
+      ],
+      "detail": [
+        "제보 경로와 맞춘 공개지도의 횡단 연결입니다. 모든 횡단 구간의 노면 표시·신호가 확인된 것은 아니며, 현장 상태를 확인해야 합니다.",
+        "A public-map crossing connection along the reported route. Road markings and signals have not been confirmed for every crossing."
+      ]
+    },
+    {
+      "id": "crossing-1530178261",
+      "kind": "crossing",
+      "point": {
+        "lat": 36.369449,
+        "lng": 127.351325
+      },
+      "label": [
+        "경로의 횡단 구간",
+        "Crossing on the reported route"
+      ],
+      "detail": [
+        "제보 경로와 맞춘 공개지도의 횡단 연결입니다. 모든 횡단 구간의 노면 표시·신호가 확인된 것은 아니며, 현장 상태를 확인해야 합니다.",
+        "A public-map crossing connection along the reported route. Road markings and signals have not been confirmed for every crossing."
+      ]
+    },
+    {
+      "id": "crossing-1530256573",
+      "kind": "crossing",
+      "point": {
+        "lat": 36.3700866,
+        "lng": 127.3477517
+      },
+      "label": [
+        "경로의 횡단 구간",
+        "Crossing on the reported route"
+      ],
+      "detail": [
+        "제보 경로와 맞춘 공개지도의 횡단 연결입니다. 모든 횡단 구간의 노면 표시·신호가 확인된 것은 아니며, 현장 상태를 확인해야 합니다.",
+        "A public-map crossing connection along the reported route. Road markings and signals have not been confirmed for every crossing."
+      ]
+    },
+    {
+      "id": "crossing-1530179515",
+      "kind": "crossing",
+      "point": {
+        "lat": 36.36986,
+        "lng": 127.3471525
+      },
+      "label": [
+        "경로의 횡단 구간",
+        "Crossing on the reported route"
+      ],
+      "detail": [
+        "제보 경로와 맞춘 공개지도의 횡단 연결입니다. 모든 횡단 구간의 노면 표시·신호가 확인된 것은 아니며, 현장 상태를 확인해야 합니다.",
+        "A public-map crossing connection along the reported route. Road markings and signals have not been confirmed for every crossing."
+      ]
+    },
+    {
+      "id": "crossing-1530750265",
+      "kind": "crossing",
+      "point": {
+        "lat": 36.3694233,
+        "lng": 127.346092
+      },
+      "label": [
+        "경로의 횡단 구간",
+        "Crossing on the reported route"
+      ],
+      "detail": [
+        "제보 경로와 맞춘 공개지도의 횡단 연결입니다. 모든 횡단 구간의 노면 표시·신호가 확인된 것은 아니며, 현장 상태를 확인해야 합니다.",
+        "A public-map crossing connection along the reported route. Road markings and signals have not been confirmed for every crossing."
+      ]
+    },
+    {
+      "id": "crossing-1530744251",
+      "kind": "crossing",
+      "point": {
+        "lat": 36.3689889,
+        "lng": 127.3459513
+      },
+      "label": [
+        "경로의 횡단 구간",
+        "Crossing on the reported route"
+      ],
+      "detail": [
+        "제보 경로와 맞춘 공개지도의 횡단 연결입니다. 모든 횡단 구간의 노면 표시·신호가 확인된 것은 아니며, 현장 상태를 확인해야 합니다.",
+        "A public-map crossing connection along the reported route. Road markings and signals have not been confirmed for every crossing."
+      ]
+    },
+    {
+      "id": "crossing-1530744249",
+      "kind": "crossing",
+      "point": {
+        "lat": 36.3684722,
+        "lng": 127.3458785
+      },
+      "label": [
+        "경로의 횡단 구간",
+        "Crossing on the reported route"
+      ],
+      "detail": [
+        "제보 경로와 맞춘 공개지도의 횡단 연결입니다. 모든 횡단 구간의 노면 표시·신호가 확인된 것은 아니며, 현장 상태를 확인해야 합니다.",
+        "A public-map crossing connection along the reported route. Road markings and signals have not been confirmed for every crossing."
+      ]
+    },
+    {
+      "id": "crossing-1530750245",
+      "kind": "crossing",
+      "point": {
+        "lat": 36.3684306,
+        "lng": 127.3457655
+      },
+      "label": [
+        "경로의 횡단 구간",
+        "Crossing on the reported route"
+      ],
+      "detail": [
+        "제보 경로와 맞춘 공개지도의 횡단 연결입니다. 모든 횡단 구간의 노면 표시·신호가 확인된 것은 아니며, 현장 상태를 확인해야 합니다.",
+        "A public-map crossing connection along the reported route. Road markings and signals have not been confirmed for every crossing."
+      ]
+    },
+    {
+      "id": "crossing--32001",
+      "kind": "crossing",
+      "point": {
+        "lat": 36.3685727,
+        "lng": 127.3439342
+      },
+      "label": [
+        "약학대학 동쪽 교차로 횡단보도 (제보)",
+        "Crossing on the reported route"
+      ],
+      "detail": [
+        "민트색 표시를 횡단보도라고 설명해 주신 자료를 반영했습니다. 정확한 턱 높이·신호·통로 폭은 미측정입니다.",
+        "The mint annotation was explicitly identified as a crossing by the user. Kerb height, signals and width are unmeasured."
+      ]
+    },
+    {
+      "id": "crossing--32003",
+      "kind": "crossing",
+      "point": {
+        "lat": 36.3686752,
+        "lng": 127.3428951
+      },
+      "label": [
+        "제1학생회관 북쪽 진입부 횡단보도 (제보)",
+        "Crossing on the reported route"
+      ],
+      "detail": [
+        "민트색 표시를 횡단보도라고 설명해 주신 자료를 반영했습니다. 정확한 턱 높이·신호·통로 폭은 미측정입니다.",
+        "The mint annotation was explicitly identified as a crossing by the user. Kerb height, signals and width are unmeasured."
+      ]
+    },
+    {
+      "id": "crossing--32005",
+      "kind": "crossing",
+      "point": {
+        "lat": 36.3687267,
+        "lng": 127.3425068
+      },
+      "label": [
+        "자연과학대학 서쪽 도로 접속부 횡단보도 (제보)",
+        "Crossing on the reported route"
+      ],
+      "detail": [
+        "민트색 표시를 횡단보도라고 설명해 주신 자료를 반영했습니다. 정확한 턱 높이·신호·통로 폭은 미측정입니다.",
+        "The mint annotation was explicitly identified as a crossing by the user. Kerb height, signals and width are unmeasured."
+      ]
+    },
+    {
+      "id": "crossing--32007",
+      "kind": "crossing",
+      "point": {
+        "lat": 36.3687688,
+        "lng": 127.3419739
+      },
+      "label": [
+        "인문대학 북쪽 횡단보도 (제보)",
+        "Crossing on the reported route"
+      ],
+      "detail": [
+        "민트색 표시를 횡단보도라고 설명해 주신 자료를 반영했습니다. 정확한 턱 높이·신호·통로 폭은 미측정입니다.",
+        "The mint annotation was explicitly identified as a crossing by the user. Kerb height, signals and width are unmeasured."
+      ]
+    },
+    {
+      "id": "crossing--32009",
+      "kind": "crossing",
+      "point": {
+        "lat": 36.3688833,
+        "lng": 127.3414706
+      },
+      "label": [
+        "공동실험실습관·인문대학 사이 횡단보도 (제보)",
+        "Crossing on the reported route"
+      ],
+      "detail": [
+        "민트색 표시를 횡단보도라고 설명해 주신 자료를 반영했습니다. 정확한 턱 높이·신호·통로 폭은 미측정입니다.",
+        "The mint annotation was explicitly identified as a crossing by the user. Kerb height, signals and width are unmeasured."
+      ]
+    }
+  ]
+}

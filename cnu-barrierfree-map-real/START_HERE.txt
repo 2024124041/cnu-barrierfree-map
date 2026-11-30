@@ -1,0 +1,36 @@
+﻿충남대학교 배리어프리 길안내 V3 — 처음부터 올리기
+
+프로그램 설치는 필요 없습니다.
+
+1. cnu-barrierfree-map-routing-v3.zip을 우클릭 → 모두 압축 풀기.
+2. 나온 cnu-barrierfree-map-real 폴더를 한 번 열어 확인합니다.
+   src, public, scripts, docs, package.json이 함께 보이면 맞습니다.
+3. GitHub 저장소의 첫 화면을 엽니다.
+   https://github.com/2024124041/cnu-barrierfree-map
+   GitHub 안의 cnu-barrierfree-map-real 폴더에는 들어가지 않습니다.
+4. 첫 화면에서 Add file → Upload files.
+5. 내 컴퓨터의 cnu-barrierfree-map-real 폴더 전체를 끌어 놓습니다.
+   ZIP 파일은 올리지 않습니다.
+   업로드 경로 예: cnu-barrierfree-map-real/src/pages/Home.tsx
+   cnu-barrierfree-map-real이 연속 두 번 나오면 취소하고 첫 화면으로 돌아갑니다.
+6. Commit changes → Vercel의 새 배포 Ready 확인 → 사이트 새로고침.
+
+Vercel 기존 설정
+- Root Directory: cnu-barrierfree-map-real
+- Framework: Vite
+- Build Command: npm run build
+- Output Directory: dist
+
+반영 확인
+- 사이트에 “현장 제보 반영 · V3”가 보입니다.
+- “농대 1호관 → 백마교양교육관 바로 찾기” 버튼이 보입니다.
+- 출발 지점은 “안뜰 경사로 입구 · 제보 ⑤”입니다.
+
+길찾기 처음 누르면
+사진에 급경사가 표시되어 있으므로, 기본 급경사 회피 조건에서는
+이 제보 경로가 끊어진다는 안내가 나옵니다. 오류가 아니라 조건을 반영한 결과입니다.
+“급경사 제보 구간 포함해 보기”를 눌러야 해당 구간을 포함한 참고 경로가 나타납니다.
+전체 경로가 휠체어 통행 가능한 것으로 현장 확인되었다는 뜻은 아닙니다.
+
+자세한 변경 사항과 기능: README_REAL_MAP.md
+지도 표시의 근거와 한계: docs/field-reports.md

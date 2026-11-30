@@ -1,0 +1,92 @@
+.directions-layout { align-items: start; }
+.directions-layout > .real-map-panel { position: sticky; top: 1rem; }
+.build-version { display: inline-flex; align-items: center; margin-top: .65rem; padding: .2rem .55rem; border: 1px solid var(--line); border-radius: .35rem; color: var(--blue); background: var(--white); font-size: .8125rem; font-weight: 700; }
+.field-observations { margin-top: .65rem; border-top: 1px solid var(--line); padding-top: .4rem; }
+.field-observations summary { display: flex; align-items: center; gap: .4rem; min-height: 44px; padding-right: 1.5rem; position: relative; list-style: none; cursor: pointer; color: var(--blue); font-size: .875rem; font-weight: 700; }
+.field-observations summary::-webkit-details-marker { display: none; }
+.field-observations summary::after { content: ''; position: absolute; right: .35rem; width: .4rem; height: .4rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.field-observations[open] summary::after { transform: rotate(225deg); }
+.field-observations summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: .35rem; }
+.field-observations > div { padding: .25rem .1rem .6rem; }
+.field-observations p { color: var(--muted); font-size: .8125rem; line-height: 1.6; }
+.field-observations ul { list-style: none; margin: .75rem 0; padding: 0; display: grid; gap: .75rem; }
+.field-observations li { font-size: .875rem; line-height: 1.6; }
+.field-observations li strong { display: block; color: var(--navy); }
+.field-observations li span { color: var(--muted); }
+.large-text .field-observations :is(p, li, summary) { font-size: 1rem; }
+.current-location-field { display: flex; align-items: center; gap: .65rem; padding: .75rem; border: 1px solid var(--blue); border-radius: .65rem; color: var(--blue); background: var(--soft); }
+.current-location-field > div { flex: 1; min-width: 0; }
+.current-location-field :is(strong, small, span) { display: block; }
+.current-location-field span { font-size: .875rem; }
+.current-location-field strong { font-size: 1rem; }
+.current-location-field small { color: var(--muted); font-size: .875rem; margin-top: .25rem; }
+.current-location-field button { min-height: 44px; padding: .35rem; font-size: .875rem; font-weight: 700; }
+.route-field-actions { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.campus-app .text-action { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; text-align: left; color: var(--blue); font-size: .875rem; font-weight: 700; }
+.route-pickers .route-field-actions .swap-locations { margin: 0; min-width: 44px; min-height: 44px; }
+.entrance-choice { padding: .35rem .1rem .55rem; }
+.entrance-choice label, .pace-choice { display: grid; gap: .4rem; font-size: .875rem; font-weight: 700; color: var(--navy); }
+.campus-app :is(.entrance-choice, .pace-choice) select { width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: .5rem; color: var(--navy); background-color: var(--white); padding: .5rem 1.8rem .5rem .6rem; font: inherit; font-weight: 550; white-space: normal; text-overflow: ellipsis; }
+.entrance-choice p { font-size: .875rem; line-height: 1.6; color: var(--muted); margin-top: .45rem; }
+.entrance-choice a { display: inline; margin-left: .4rem; color: var(--blue); text-decoration: underline; text-underline-offset: .15em; }
+.routing-options { border-top: 1px solid var(--line); padding-top: .85rem; margin-top: .75rem; display: grid; gap: .8rem; }
+.route-check { display: flex; gap: .6rem; align-items: flex-start; min-height: 44px; cursor: pointer; font-size: .875rem; font-weight: 700; color: var(--navy); }
+.route-check input { width: 1.2rem; height: 1.2rem; flex-shrink: 0; margin-top: .15rem; accent-color: var(--blue); }
+.route-check small { display: block; margin-top: .3rem; line-height: 1.5; color: var(--muted); font-size: .875rem; font-weight: 450; }
+.sample-route { margin-top: .4rem; }
+.route-summary .route-empty { margin-top: .7rem; font-size: .9375rem; }
+.reported-slope-choice { margin-top: .65rem; padding: .65rem .8rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--white); }
+.route-summary .reported-slope-choice p { font-size: .875rem; margin: 0; line-height: 1.6; }
+.route-summary .route-error { margin-top: .8rem; border-left: 3px solid var(--danger); padding: .65rem .75rem; background: var(--white); color: var(--danger); font-size: .9375rem; }
+.walking-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; padding: 1rem 0 .5rem; }
+.reported-guide-heading { margin-top: .8rem; font-size: .875rem; line-height: 1.6; }
+.reported-guide-heading strong { display: block; color: var(--navy); }
+.reported-guide-heading span { display: block; margin-top: .25rem; color: var(--muted); }
+.walking-metrics > div { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; color: var(--blue); }
+.walking-metrics strong { font-size: 1.4rem; line-height: 1.3; letter-spacing: -.03em; }
+.walking-metrics span { flex-basis: 100%; font-size: .8125rem; color: var(--muted); }
+.route-summary .estimate-note { font-size: .8125rem; }
+.route-quality { margin-top: 1rem; padding: .85rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--white); }
+.route-quality > strong { font-size: .9375rem; color: var(--navy); }
+.route-summary .route-quality p { margin-top: .4rem; font-size: .875rem; }
+.route-summary .route-quality .field-distance-note { margin-top: .65rem; padding-top: .65rem; border-top: 1px solid var(--line); }
+.route-quality ul { padding-left: 1.05rem; margin: .6rem 0 0; font-size: .875rem; line-height: 1.65; color: var(--muted); }
+.route-quality li + li { margin-top: .45rem; }
+.endpoint-gaps { margin-top: .9rem; }
+.route-summary .endpoint-gaps p { display: flex; align-items: flex-start; gap: .35rem; margin-top: .3rem; font-size: .875rem; color: var(--navy); }
+.endpoint-gaps svg { margin-top: .22rem; }
+.endpoint-gaps small { display: block; margin-top: .55rem; font-size: .875rem; line-height: 1.6; color: var(--muted); }
+.walking-progress { margin-top: 1rem; padding-top: .85rem; border-top: 1px solid var(--line); }
+.walking-progress .secondary-button { width: 100%; min-height: 44px; gap: .5rem; }
+.route-summary .walking-progress p { font-size: .9375rem; margin-top: .6rem; color: var(--navy); }
+.walking-progress small { font-size: .875rem; color: var(--muted); }
+.route-instructions { margin-top: 1.25rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+.instructions-heading h3 { font-size: 1rem; }
+.instructions-heading > span { display: block; font-size: .8125rem; color: var(--muted); margin-top: .3rem; }
+.route-instructions ol { list-style: none; margin: .75rem 0 0; padding: 0; }
+.route-instructions li { display: flex; align-items: center; border: 1px solid transparent; border-bottom-color: var(--line); border-radius: .5rem; }
+.route-instructions .current-step { border-color: var(--blue); background: var(--white); }
+.step-location { display: flex; gap: .6rem; align-items: flex-start; flex: 1; padding: .75rem .35rem; min-width: 0; min-height: 54px; text-align: left; font-size: .9375rem; line-height: 1.6; color: var(--navy); }
+.step-number { display: grid; place-items: center; flex: 0 0 1.6rem; height: 1.6rem; margin-top: .15rem; background: var(--soft-blue); border-radius: 100%; color: var(--blue); font-size: .875rem; font-weight: 750; }
+.step-location small { display: block; color: var(--muted); font-size: .8125rem; }
+.step-audio { flex-shrink: 0; display: grid; place-items: center; width: 44px; min-height: 44px; color: var(--blue); border-radius: .5rem; }
+.step-audio:hover { background: var(--soft-blue); }
+.route-summary .routing-source { margin-top: .9rem; font-size: .75rem; }
+.routing-source > span { display: block; }
+.routing-source > span + span { margin-top: .25rem; }
+.routing-source a { text-decoration: underline; text-underline-offset: .15em; }
+.route-summary .summary-actions button { min-height: 44px; font-size: .875rem; }
+.directions-layout .location-field .field-content > span { font-size: .875rem; }
+.directions-layout .location-field input { font-size: 1rem; }
+.directions-layout .place-list-toggle { min-height: 44px; font-size: .875rem; }
+.large-text :is(.step-location, .route-quality, .route-empty, .endpoint-gaps) { font-size: 1.05rem; }
+.large-text :is(.reported-guide-heading, .route-quality p, .route-quality li, .routing-source, .reported-slope-choice p) { font-size: 1rem; }
+@media (max-width: 740px) {
+  .directions-layout { display: flex; flex-direction: column; align-items: stretch; }
+  .directions-sidebar { display: contents; }
+  .directions-layout .route-card { order: 1; }
+  .directions-layout > .map-panel { order: 2; position: static; width: 100%; }
+  .directions-layout .route-summary { order: 3; }
+  .directions-layout .route-endpoints { order: 4; }
+  .walking-metrics strong { font-size: 1.6rem; }
+}
