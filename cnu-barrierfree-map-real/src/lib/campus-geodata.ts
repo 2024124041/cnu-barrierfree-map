@@ -11,6 +11,7 @@ export type GeoPosition = {
   lng: number;
   source: string;
   kind: 'building' | 'entrance' | 'landmark';
+  nodeId?: number;
 };
 
 export const geodataRetrievedAt = '2026-11-20T05:09:31Z';
@@ -24,6 +25,10 @@ export const campusBounds: [[number, number], [number, number]] = [
 ];
 
 export const campusGeodata: Record<string, GeoPosition> = {
+  // Approximate gate approaches matched to mapped sidewalks, not surveyed gate positions.
+  gate: { lat: 36.3626752, lng: 127.3447261, nodeId: 11900382269, source: 'https://www.openstreetmap.org/node/11900382269', kind: 'landmark' },
+  west: { lat: 36.3699948, lng: 127.3417378, nodeId: 13951409098, source: 'https://www.openstreetmap.org/node/13951409098', kind: 'landmark' },
+  east: { lat: 36.3673882, lng: 127.3519926, nodeId: 13946852106, source: 'https://www.openstreetmap.org/node/13946852106', kind: 'landmark' },
   // 산학연교육연구관 — OSM: 산학연교육연구관
   'W1': { lat: 36.3658908, lng: 127.3446920, source: 'https://www.openstreetmap.org/way/1283477638', kind: 'building' },
   // 공과대학 5호관 — OSM: 공과대학 5호관

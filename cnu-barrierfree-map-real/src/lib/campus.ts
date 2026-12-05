@@ -112,7 +112,7 @@ export const placeName=(p:Place|Shop,lang:Language)=>lang==='en'?p.en:p.name;
 export const normalize=(s:string)=>s.toLowerCase().normalize('NFC').replace(/[^\p{L}\p{N}]/gu,'');
 const initials='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
 const hangulInitials=(s:string)=>Array.from(s,c=>{const n=c.charCodeAt(0)-0xac00;return n>=0&&n<=11171?initials[Math.floor(n/588)]:c;}).join('');
-const searchIndex=Object.entries(places).map(([id,p])=>({id,text:[p.name,p.en,p.code??'',p.aliases??''].map(normalize),initials:normalize(hangulInitials(p.name))}));
+const searchIndex=Object.entries(places).filter(([id])=>id!=='town'&&id!=='station').map(([id,p])=>({id,text:[p.name,p.en,p.code??'',p.aliases??''].map(normalize),initials:normalize(hangulInitials(p.name))}));
 export function searchPlaces(query:string,scope:'all'|'campus'|'shops'='all'):string[]{
   const q=normalize(query);
   const ranked=searchIndex.flatMap(entry=>{

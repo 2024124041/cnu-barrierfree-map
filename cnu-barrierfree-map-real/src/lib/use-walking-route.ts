@@ -27,7 +27,7 @@ export function routeEndpoint(id: string, entranceId: string): RouteEndpointInpu
   const entrance = campusEntrances[id]?.find(item => item.id === entranceId);
   if (entrance) return { point: { lat: entrance.lat, lng: entrance.lng }, kind: 'entrance', nodeId: entrance.nodeId };
   const geo = campusGeodata[id];
-  return geo ? { point: { lat: geo.lat, lng: geo.lng }, kind: 'building' } : null;
+  return geo ? { point: { lat: geo.lat, lng: geo.lng }, kind: geo.kind === 'landmark' ? 'point' : 'building', nodeId: geo.nodeId } : null;
 }
 
 /** A sourced door can still have an unmapped approach; the result must expose that gap. */
@@ -37,6 +37,11 @@ export function preferredEntrance(id: string, wheelchair: boolean): string {
   const chosen = entrances.find(item => item.fieldReport?.recommended) ?? entrances.find(item => item.wheelchair === 'yes') ??
     entrances.find(item => item.main && item.connected) ?? entrances.find(item => item.connected);
   return chosen?.id ?? '';
+}
+
+export function preferredDeparture(id: string, wheelchair: boolean): string {
+  return campusEntrances[id]?.find(item => item.fieldReport?.recommended && !item.connectedToSteps && item.wheelchair !== 'no')?.id
+    ?? preferredEntrance(id, wheelchair);
 }
 
 export function useWalkingRoute(plan: RoutePlan, options: RoutingOptions): RouteState {

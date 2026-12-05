@@ -137,7 +137,7 @@ export default function CampusMap(props: Props) {
       const popup = document.createElement('div'); popup.className = 'real-map-popup';
       if (place.code) popup.append(textElement('span', place.code, 'real-map-popup-code'));
       popup.append(textElement('strong', name, 'real-map-popup-name'));
-      popup.append(textElement('p', point.kind === 'building' ? tr('건물 대표 위치 · 출입구 위치는 별도 확인', 'Building location · check the entrance separately') : point.kind === 'entrance' ? tr('지도에 등록된 출입 지점', 'Mapped access point') : tr('지도에 등록된 장소', 'Mapped place'), 'real-map-popup-note'));
+      popup.append(textElement('p', point.kind === 'building' ? tr('건물 대표 위치 · 출입구 위치는 별도 확인', 'Building location · check the entrance separately') : point.kind === 'entrance' ? tr('지도에 등록된 출입 지점', 'Mapped access point') : tr('문 주변 보행로 기준점 · 정확한 출입 위치 미확인', 'Nearby mapped sidewalk · exact gate location unverified'), 'real-map-popup-note'));
       if (place.facilities?.length) {
         popup.append(textElement('p', place.facilities.map(key => facilityNames[key]?.[lang === 'ko' ? 0 : 1] || key).join(' · '), 'real-map-popup-facilities'));
         popup.append(textElement('p', tr('편의시설은 기존 안내지도 표기입니다. 현재 상태를 확인해 주세요.', 'Facilities are symbols from the supplied guide. Check current conditions.'), 'real-map-popup-note'));
@@ -219,7 +219,7 @@ export default function CampusMap(props: Props) {
       dashArray: section.field ? '8 5' : undefined, lineCap: 'round', lineJoin: 'round',
       className: `real-route-line${route.guide ? ' is-reported-guide' : ''}${section.field ? ' is-traced' : ''}` }).addTo(layer);
     if (route.guide && showReports) for (const segment of route.segments) {
-      if (segment.crossing) L.polyline([latLng(segment.from), latLng(segment.to)], { color: '#087f78', weight: 7, opacity: 1,
+      if (segment.crossing) L.polyline([latLng(segment.from), latLng(segment.to)], { color: '#ffd400', weight: 7, opacity: 1,
         interactive: false, className: 'real-route-crossing' }).addTo(layer);
     }
     for (const [key, letter] of [['start', 'A'], ['end', 'B']] as const) {

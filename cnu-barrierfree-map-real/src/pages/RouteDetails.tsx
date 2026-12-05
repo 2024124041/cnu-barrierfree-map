@@ -16,21 +16,12 @@ function fieldGeometryDescription(route: WalkingRoute, lang: Language): string {
 
 export function routeSpeech(route: WalkingRoute, lang: Language): string {
   const t = (...pair: readonly [string, string]) => text(lang, ...pair);
-  const hasFieldGeometry = route.stats.fieldReportedMeters > 0;
   return [
-    ...(route.guide ? [t(...route.guide.title)] : []),
-    hasFieldGeometry
-      ? t(`지도와 제보를 반영한 경로 약 ${formatDistance(route.meters, lang)}, 예상 ${route.minutes}분입니다.`,
-        `Route based on mapped paths and field reports: about ${formatDistance(route.meters, lang)}, approximately ${route.minutes} minutes.`)
-      : t(`지도에 등록된 길 ${formatDistance(route.meters, lang)}, 예상 ${route.minutes}분입니다.`,
-        `Mapped route: ${formatDistance(route.meters, lang)}, approximately ${route.minutes} minutes.`),
-    ...(hasFieldGeometry ? [fieldGeometryDescription(route, lang)] : []),
-    ...(route.fieldReportDate ? [t(`사용자 지도 제보 ${route.fieldReportDate.slice(0, 10)} 기준입니다.`, `User map report dated ${route.fieldReportDate.slice(0, 10)}.`)] : []),
-    ...route.warnings.filter(warning => !hasFieldGeometry || warning.code !== 'field-geometry').map(warning => t(...warning.text)),
+    t(`약 ${formatDistance(route.meters, lang)}, 예상 ${route.minutes}분.`, `About ${formatDistance(route.meters, lang)}, ${route.minutes} minutes.`),
+    route.stats.steepMeters > 0 ? t('급경사 구간이 있습니다.', 'Steep section on this route.') : '',
+    route.warnings.some(w => w.code === 'approach-unmapped') ? t('일부 출입구 연결은 미확인입니다.', 'Some entrance connections are unverified.') : '',
     ...route.steps.map(step => t(...step.text)),
-    t('건물 내부와 출입구까지의 미등록 구간은 안내에 포함되지 않습니다.',
-      'Indoor travel and unmapped connections to entrances are not included.'),
-  ].join(' ');
+  ].filter(Boolean).join(' ');
 }
 
 export default function RouteDetails({ route, lang, selectedStep, selectStep, speak, progress,

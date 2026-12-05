@@ -558,36 +558,6 @@
       ]
     },
     {
-      "wayId": 1530374669,
-      "from": 13947846797,
-      "to": 13947846800,
-      "kind": "blocked",
-      "note": [
-        "안뜰 서쪽 막힌 통로 제보 · 공개지도 잠긴 게이트.",
-        "Blocked west courtyard passage reported; a locked gate is also mapped."
-      ]
-    },
-    {
-      "wayId": 1530374669,
-      "from": 13947846800,
-      "to": 13947887401,
-      "kind": "blocked",
-      "note": [
-        "안뜰 서쪽 막힌 통로 제보 · 공개지도 잠긴 게이트.",
-        "Blocked west courtyard passage reported; a locked gate is also mapped."
-      ]
-    },
-    {
-      "wayId": 1530374669,
-      "from": 13947887401,
-      "to": 13947846793,
-      "kind": "blocked",
-      "note": [
-        "안뜰 서쪽 막힌 통로 제보 · 공개지도 잠긴 게이트.",
-        "Blocked west courtyard passage reported; a locked gate is also mapped."
-      ]
-    },
-    {
       "wayId": 1530178259,
       "from": 13946110262,
       "to": 13946110263,
@@ -1859,22 +1829,6 @@
       ]
     },
     {
-      "id": "e10-locked",
-      "kind": "blocked",
-      "point": {
-        "lat": 36.3694447,
-        "lng": 127.352148
-      },
-      "label": [
-        "안뜰 서쪽 연결 통로 막힘",
-        "West courtyard connection blocked"
-      ],
-      "detail": [
-        "막힘으로 표시한 통로입니다. 공개지도에도 잠긴 게이트가 등록돼 있어 경로에서 제외합니다. 안뜰 북쪽 연결 길을 이용합니다.",
-        "The supplied map marks this connection as blocked; OSM also records a locked gate. Routes use the north courtyard connection."
-      ]
-    },
-    {
       "id": "arirang-steep",
       "kind": "steep",
       "point": {
@@ -1886,8 +1840,8 @@
         "Agriculture side of Arirang Pass · steep slope reported"
       ],
       "detail": [
-        "사용자가 급경사로 표시한 구간입니다. 정확한 경사율·시작과 끝의 경계는 측정하지 않았습니다. 급경사 피하기를 켜면 해당 제보 구간을 제외합니다.",
-        "Reported as steep. The gradient and exact boundaries have not been measured. Steep-slope avoidance excludes the reported section."
+        "사용자가 급경사로 표시한 구간입니다. 정확한 경사율·시작과 끝의 경계는 측정하지 않았습니다.",
+        "Reported as steep. The gradient and exact boundaries have not been measured."
       ]
     },
     {

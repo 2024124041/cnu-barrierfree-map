@@ -4,12 +4,12 @@ import { Accessibility, ArrowDownUp, BookOpen, Building2, Check, ChevronRight, C
 import CampusMap from './CampusMap';
 import EntranceChoice from './EntranceChoice';
 import RouteDetails, { routeSpeech } from './RouteDetails';
-import { preferredEntrance, useWalkingRoute, type RoutePlan } from '../lib/use-walking-route';
+import { preferredDeparture, preferredEntrance, useWalkingRoute, type RoutePlan } from '../lib/use-walking-route';
 import { progressAlongRoute } from '../lib/walking-route';
 import type { RoutingOptions } from '../lib/routing-types';
-import { BuildingsDirectory, facilityText, PlaceField, PlaceInfo, shopTagText, tags, text, type PlaceValue } from './PlaceDirectory';
+import { BuildingsDirectory, PlaceField, PlaceInfo, shopTagText, tags, text, type PlaceValue } from './PlaceDirectory';
 import { externalAdapter, kakaoSearch, naverSearch, normalize, placeName, places, searchPlaces, shops, type Language, type Mode, type Shop } from '../lib/campus';
-import { campusGeodata } from '../lib/campus-geodata';
+import { getRecognition, matchSpokenPlace } from '../lib/voice-route';
 import type { Facility } from '../lib/campus-buildings';
 import './campus.css';
 import './routing.css';
@@ -17,7 +17,7 @@ import './routing.css';
 type Notice=readonly [string,string];
 const modes:readonly {id:Mode;title:Notice;short:Notice;description:Notice;Icon:typeof Accessibility}[] = [
   {id:'a',title:['휠체어·유모차','Wheelchair & stroller'],short:['등록된 계단 회피 · 접근성 확인','Avoid mapped stairs · check access'],description:['등록된 계단과 이용 불가 구간을 피하는 참고 경로예요. 미등록 경사로·턱·출입구는 확인이 필요해요.','Reference routes avoid mapped stairs and known barriers. Unmapped slopes, kerbs and entrances need checking.'],Icon:Accessibility},
-  {id:'b',title:['음성 안내','Voice guidance'],short:['단계별 길안내 · 자동 음성','Directions · automatic speech'],description:['보행 경로와 단계별 이동 안내를 읽어줘요. 점자블록이 이어진 경로인지는 확인되지 않았어요.','Hear walking directions step by step. Continuous tactile paving is not verified.'],Icon:Volume2},
+  {id:'b',title:['시각장애','Blind or low vision'],short:['음성으로 장소 선택 · 길안내','Voice selection and directions'],description:['보행 경로와 단계별 이동 안내를 읽어줘요. 점자블록이 이어진 경로인지는 확인되지 않았어요.','Hear walking directions step by step. Continuous tactile paving is not verified.'],Icon:Volume2},
   {id:'c',title:['시각 안내','Visual guidance'],short:['보행 경로 · 거리 · 예상 시간','Walking route · distance · estimate'],description:['공개지도에 등록된 길을 따라 경로선과 방향 안내를 확인해요.','View a route and directions along paths registered on the public map.'],Icon:Eye},
 ] as const;
 type Tab='route'|'shops'|'buildings';
@@ -72,14 +72,14 @@ export default function Home(){
   const [from,setFrom]=useState<PlaceValue>({id:defaultFrom,query:''}),[to,setTo]=useState<PlaceValue>({id:defaultTo,query:''});
   const [field,setField]=useState<'departure'|'destination'|null>(null);
   const [currentStart,setCurrentStart]=useState(false);
-  const [fromEntrance,setFromEntrance]=useState(()=>preferredEntrance(defaultFrom,mode==='a'));
+  const [fromEntrance,setFromEntrance]=useState(()=>preferredDeparture(defaultFrom,mode==='a'));
   const [toEntrance,setToEntrance]=useState(()=>preferredEntrance(defaultTo,mode==='a'));
   const [planned,setPlanned]=useState<RoutePlan>({from:defaultFrom,to:defaultTo,submitted:false,currentStart:false,origin:null,fromEntrance:'',toEntrance:'',revision:0});
-  const [avoidSteep,setAvoidSteep]=useState(true),[verifiedOnly,setVerifiedOnly]=useState(false);
-  const [pace,setPace]=useState('auto');
+  const [verifiedOnly,setVerifiedOnly]=useState(false);
+  const [pace,setPace]=useState(()=>mode==='a'?'3':'4');
   const [activeStep,setActiveStep]=useState<number|null>(null),[stepViewRequest,setStepViewRequest]=useState(0);
   const [navigationActive,setNavigationActive]=useState(false);
-  const routingOptions=useMemo<RoutingOptions>(()=>({profile:mode==='a'?'wheelchair':'walking',avoidSteep,verifiedOnly:mode==='a'&&verifiedOnly,speedKmh:pace==='auto'?(mode==='a'?3:4):Number(pace)}),[mode,avoidSteep,verifiedOnly,pace]);
+  const routingOptions=useMemo<RoutingOptions>(()=>({profile:mode==='a'?'wheelchair':'walking',avoidSteep:false,verifiedOnly:mode==='a'&&verifiedOnly,speedKmh:Number(pace)}),[mode,verifiedOnly,pace]);
   const routeState=useWalkingRoute(planned,routingOptions);
   const route=routeState.route;
   const [error,setError]=useState<Notice|null>(null);
@@ -91,8 +91,49 @@ export default function Home(){
   const [coordsAt,setCoordsAt]=useState(0);
   const [locationClock,setLocationClock]=useState(()=>Date.now());
   const [gpsStatus,setGpsStatus]=useState<Notice|null>(null),[copyStatus,setCopyStatus]=useState<Notice|null>(null),[voiceStatus,setVoiceStatus]=useState<Notice|null>(null);
-  const [speaking,setSpeaking]=useState(false);
-  const watch=useRef<number|null>(null),utterance=useRef<SpeechSynthesisUtterance|null>(null),modeSection=useRef<HTMLElement>(null);
+  const [speaking,setSpeaking]=useState(false),[voiceActive,setVoiceActive]=useState(false);
+  const voiceSession=useRef(0), recognition=useRef<ReturnType<typeof getRecognition>>(null);
+  function cancelVoice(){voiceSession.current++;recognition.current?.abort();recognition.current=null;if(voiceActive)stopSpeech();setVoiceActive(false);}
+  useEffect(()=>()=>{voiceSession.current++;recognition.current?.abort();},[]);
+  function startVoice(){
+    if(mode!=='b'||tab!=='route')return;
+    const mic=getRecognition();
+    if(!mic){speak(t('이 브라우저에서는 음성 입력을 사용할 수 없어요.','Voice input is unavailable in this browser.'));setVoiceStatus(['이 브라우저에서는 음성 입력을 사용할 수 없어요.','Voice input is unavailable in this browser.']);return;}
+    cancelVoice();const session=voiceSession.current;
+    recognition.current=mic;setVoiceActive(true);mic.lang=lang==='ko'?'ko-KR':'en-US';
+    let phase:0|1|2=0, departure='',destination='',answer='',attempts=0,failed=false;
+    const finish=(message:string)=>{recognition.current=null;setVoiceActive(false);speak(message);};
+    const ask=(message:string)=>speak(message,()=>{
+      if(session!==voiceSession.current)return;
+      answer='';failed=false;
+      try{mic.start();}catch{finish(t('음성 입력을 시작할 수 없어요.','Could not start voice input.'));}
+    });
+    const prompt=()=>phase===0?t('출발지를 말씀해 주세요.','Say your departure.'):phase===1?t('도착지를 말씀해 주세요.','Say your destination.'):t('길찾기 또는 다시 선택이라고 말씀해 주세요.','Say find route or start over.');
+    const retry=()=>{if(++attempts>=3){finish(t('음성 입력을 종료합니다. 다시 시도해 주세요.','Voice input ended. Please try again.'));return;}ask(`${t('다시 말씀해 주세요.','Please try again.')} ${prompt()}`);};
+    mic.onresult=e=>{answer=e.results[0]?.[0]?.transcript??'';};
+    mic.onerror=e=>{if(session!==voiceSession.current||e.error==='no-speech')return;failed=true;finish(t('음성 입력에 실패했어요. 마이크 권한과 연결을 확인해 주세요.','Voice input failed. Check microphone permission and connection.'));};
+    mic.onend=()=>{
+      if(session!==voiceSession.current||failed)return;
+      const command=normalize(answer);
+      if(['취소','그만','cancel','stop'].includes(command)){finish(t('음성 입력을 취소했어요.','Voice input canceled.'));return;}
+      if(phase===2){
+        if(['다시선택','다시','startover','restart'].includes(command)){phase=0;attempts=0;ask(prompt());return;}
+        if(!['길찾기','길안내','시작','네','findroute','start','yes'].includes(command)){retry();return;}
+        recognition.current=null;setVoiceActive(false);
+        submitPlan(departure,destination,false,preferredDeparture(departure,false),preferredEntrance(destination,false));
+        return;
+      }
+      const id=matchSpokenPlace(answer);
+      if(!id){retry();return;}
+      if(phase===1&&id===departure){ask(t('출발지와 다른 도착지를 말씀해 주세요.','Say a destination different from your departure.'));return;}
+      attempts=0;
+      if(phase===0){departure=id;phase=1;}else{destination=id;phase=2;}
+      ask(`${placeName(places[id],lang)}. ${prompt()}`);
+    };
+    ask(prompt());
+  }
+
+  const watch=useRef<number|null>(null),utterance=useRef<SpeechSynthesisUtterance|null>(null),modeSection=useRef<HTMLElement>(null),voiceButton=useRef<HTMLButtonElement>(null);
   const {from:activeFrom,to:activeTo}=planned;
   const start=places[activeFrom],end=places[activeTo];
   const startName=planned.currentStart?t('현재 위치','My location'):placeName(start,lang);
@@ -108,33 +149,31 @@ export default function Home(){
     : routeState.error?t(...routeState.error):routeState.phase==='loading'
     ?t('공개지도에 등록된 길을 따라 경로를 찾고 있어요.','Finding a route along mapped paths…')
     :t('출발지와 도착지를 선택하고 길찾기를 눌러 주세요.','Choose a departure and destination, then find a route.');
-  const infoSpeech=planned.submitted?(planned.currentStart?[end]:[start,end]).map(p=>`${placeName(p,lang)}: ${facilityText(p,lang)||(p.shopId?shopTagText(shops.find(s=>s.id===p.shopId)!,lang):t('지도에 표기된 심볼 없음','No symbols on the map'))}.`).join(' '):'';
-  const viewText=help?t('도움 요청. GPS 좌표를 확인하고 복사하거나, 장애학생지원센터 또는 정문 경비실로 전화할 수 있어요.','Request help. Get and copy your coordinates or call the Student Support Center or Main Gate Security.'):shop?`${placeName(shop,lang)}. ${shopTagText(shop,lang)}. ${t('최신 정보는 네이버 지도에서 확인해 주세요.','Check Naver Map for current information.')}`:tab==='shops'?t(`궁동 배리어프리 상점 ${filtered.length}곳. 이름이나 편의시설로 검색할 수 있어요.`,`${filtered.length} accessible shops in Gung-dong. Search by name or filter by accessibility feature.`):tab==='buildings'?(shownBuilding?`${placeName(places[shownBuilding],lang)}. ${facilityText(places[shownBuilding],lang)||t('지도에 표기된 심볼 없음','No symbols on the map')}. ${campusGeodata[shownBuilding]?'':t('지도 위치 확인이 필요한 건물입니다. 핀은 표시하지 않습니다.','This building needs location verification. No pin is shown.')}`:t(`교내 건물 ${visibleBuildings.size}곳. 건물 이름과 동 번호를 검색할 수 있어요.`,`${visibleBuildings.size} campus buildings. Search by name or code.`)):`${t('캠퍼스 길찾기. 출발지와 도착지를 선택해 주세요.','Campus directions. Select a departure and destination.')} ${guidance} ${infoSpeech}`;
 
-  function stopSpeech(){if(speechAvailable())window.speechSynthesis.cancel();utterance.current=null;setSpeaking(false);}
-  function speak(messageText:string){
-    if(!speechAvailable()){setVoiceStatus(['이 브라우저는 음성 안내를 지원하지 않아요.','This browser does not support speech guidance.']);return;}
+  function stopSpeech(){utterance.current=null;if(speechAvailable())window.speechSynthesis.cancel();setSpeaking(false);}
+  function speak(messageText:string, after?:()=>void){
+    if(!speechAvailable()){setVoiceStatus(['이 브라우저는 음성 안내를 지원하지 않아요.','This browser does not support speech guidance.']);after?.();return;}
     stopSpeech();setVoiceStatus(null);
     const message=new SpeechSynthesisUtterance(messageText);
     message.lang=lang==='ko'?'ko-KR':'en-US';message.rate=.95;
     const voice=window.speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith(lang));if(voice)message.voice=voice;
     utterance.current=message;
     message.onstart=()=>{if(utterance.current===message)setSpeaking(true);};
-    message.onend=()=>{if(utterance.current===message)setSpeaking(false);};
-    message.onerror=e=>{if(utterance.current===message){setSpeaking(false);if(e.error!=='canceled'&&e.error!=='interrupted')setVoiceStatus(['음성을 재생할 수 없어요. 기기의 음성 설정을 확인해 주세요.','Could not play guidance. Check your device’s voice settings.']);}};
+    message.onend=()=>{if(utterance.current===message){setSpeaking(false);after?.();}};
+    message.onerror=e=>{if(utterance.current===message){setSpeaking(false);if(e.error!=='canceled'&&e.error!=='interrupted'){setVoiceStatus(['음성을 재생할 수 없어요. 기기의 음성 설정을 확인해 주세요.','Could not play guidance. Check your device’s voice settings.']);if(after){voiceSession.current++;recognition.current?.abort();recognition.current=null;setVoiceActive(false);}}}};
     window.speechSynthesis.speak(message);
   }
-  const readView=useRef(speak),skipAuto=useRef(false);
+  const readView=useRef(speak);
   useEffect(()=>{readView.current=speak;});
-  useEffect(()=>{if(mode==='b'){if(skipAuto.current){skipAuto.current=false;return;}readView.current(error?text(lang,...error):viewText);}},[mode,viewText,error,lang]);
+  useEffect(()=>{if(mode==='b'&&tab==='route'&&planned.submitted&&(routeState.phase==='ready'||routeState.error))readView.current(guidance);},[mode,tab,planned.submitted,routeState.phase,guidance]);
   useEffect(()=>{document.documentElement.lang=lang;document.title=text(lang,...siteName);return ()=>{document.documentElement.lang='ko';};},[lang]);
   useEffect(()=>()=>{if(watch.current!==null)navigator.geolocation?.clearWatch(watch.current);if(speechAvailable())window.speechSynthesis.cancel();},[]);
   useEffect(()=>{if(!shop)return;let live=true;externalAdapter.shopDetails(shop).then(detail=>{if(live&&detail)setShop(s=>s&&s.id===shop.id?{...s,...detail}:s);}).catch(()=>{});return ()=>{live=false;};},[shop?.id]);
 
-  function choose(next:Mode){if(next==='b'&&mode!=='b'){skipAuto.current=true;speak(t('화면 정보 자동 음성 안내를 켰어요. 길찾기 결과와 단계별 안내를 읽어드려요.','Automatic screen reading is on. Route results and step-by-step directions will be read aloud.'));}else if(next!=='b')stopSpeech();setMode(next);save('cnu-access-mode',next);}
-  function changeTab(next:Tab){setParams(next==='route'?{}:{view:next},{preventScrollReset:true});setError(null);setField(null);setStepViewRequest(0);if(mode!=='b')stopSpeech();}
+  function choose(next:Mode){if(next!==mode){cancelVoice();stopSpeech();}setMode(next);save('cnu-access-mode',next);if(next==='b')requestAnimationFrame(()=>voiceButton.current?.focus());}
+  function changeTab(next:Tab){cancelVoice();setParams(next==='route'?{}:{view:next},{preventScrollReset:true});setError(null);setField(null);setStepViewRequest(0);if(mode!=='b')stopSpeech();}
   function showModes(){if(tab!=='route')changeTab('route');requestAnimationFrame(()=>modeSection.current?.querySelector('button')?.focus());}
-  function changeLanguage(next:Language){if(lang===next)return;stopSpeech();setLang(next);save('cnu-language',next);}
+  function changeLanguage(next:Language){if(lang===next)return;cancelVoice();stopSpeech();setLang(next);save('cnu-language',next);}
   function invalidateRoute(){
     setPlanned(value=>({...value,submitted:false,revision:value.revision+1}));
     setActiveStep(null);setNavigationActive(false);setError(null);setMapPicked(null);
@@ -155,11 +194,11 @@ export default function Home(){
     return true;
   }
   function onSearch(e:FormEvent<HTMLFormElement>){
-    e.preventDefault();const form=e.currentTarget;
+    e.preventDefault();if(voiceActive)cancelVoice();const form=e.currentTarget;
     const resolve=(v:PlaceValue)=>{if(v.id&&places[v.id])return v.id;const hits=searchPlaces(v.query);const q=normalize(v.query);return q?(hits.find(id=>[places[id].code,places[id].name,places[id].en].some(s=>s&&normalize(s)===q))??(hits.length===1?hits[0]:undefined)):undefined;};
     const first=currentStart?(from.id??defaultFrom):resolve(from),last=resolve(to);
     if(!first||!last){setError(['목록에서 출발지와 도착지를 선택해 주세요.','Select a departure and destination from the list.']);form.querySelector<HTMLInputElement>(`[name="${first?'destination':'departure'}"]`)?.focus();return;}
-    submitPlan(first,last,currentStart,from.id===first?fromEntrance:preferredEntrance(first,mode==='a'),to.id===last?toEntrance:preferredEntrance(last,mode==='a'));
+    submitPlan(first,last,currentStart,from.id===first?fromEntrance:preferredDeparture(first,mode==='a'),to.id===last?toEntrance:preferredEntrance(last,mode==='a'));
   }
   function chooseEndpoint(id:string,kind:'from'|'to'){
     if(!places[id])return;
@@ -167,7 +206,7 @@ export default function Home(){
     const departure=kind==='from'?id:(from.id??activeFrom);
     const destination=kind==='to'?id:(to.id??activeTo);
     const useGPS=kind==='to'&&currentStart;
-    const firstEntrance=kind==='from'?preferredEntrance(id,mode==='a'):fromEntrance;
+    const firstEntrance=kind==='from'?preferredDeparture(id,mode==='a'):fromEntrance;
     const lastEntrance=kind==='to'?preferredEntrance(id,mode==='a'):toEntrance;
     if(submitPlan(departure,destination,useGPS,firstEntrance,lastEntrance))setMapPicked(id);
   }
@@ -222,7 +261,7 @@ export default function Home(){
   const modeLabel=mode?t(...modes.find(m=>m.id===mode)!.title):t('접근성 모드 선택','Choose accessibility mode');
   const locationProps={location:tracking?location:null,tracking,onLocate:toggleLocation};
   const sosLabel=t('도움 요청','Get help'), unknown=t('미확인','Unverified');
-  const speechButton=(detail=false)=><button className={detail?'primary-button':undefined} onClick={()=>speaking?stopSpeech():speak(detail?viewText:`${guidance} ${infoSpeech}`)}>{speaking?<VolumeX size={16}/>:<Volume2 size={16}/>} {speaking?t('음성 정지','Stop audio'):t('음성 안내','Play guidance')}</button>;
+  const speechButton=(detail=false)=><button className={detail?'primary-button':undefined} onClick={()=>speaking?stopSpeech():speak(guidance)}>{speaking?<VolumeX size={16}/>:<Volume2 size={16}/>} {speaking?t('음성 정지','Stop audio'):t('음성 안내','Play guidance')}</button>;
 
   return <div className={`campus-app${contrast?' high-contrast':''}${large?' large-text':''}`}>
     <a className="skip-link" href="#campus-main">{t('본문으로 건너뛰기','Skip to main content')}</a>
@@ -233,11 +272,12 @@ export default function Home(){
     {tab==='route'?<><section ref={modeSection} className="mode-section mode-first" aria-labelledby="mode-heading"><ModeChoices lang={lang} mode={mode} choose={choose}/></section>
       <div className="atlas-layout directions-layout"><div className="route-sidebar directions-sidebar">
         <section className="route-card">
-          <div className="card-heading"><span className="section-icon"><Route size={21}/></span><div><h2>{t('출발지·도착지','Departure and destination')}</h2><p>{t('지도와 현장 제보로 경로를 찾아요.','Find routes using map data and field reports.')}</p></div></div>
+          <div className="card-heading"><span className="section-icon"><Route size={21}/></span><div><h2>{t('출발지·도착지','Departure and destination')}</h2></div></div>
+          {mode==='b'&&<button type="button" className="text-action" ref={voiceButton} onClick={()=>voiceActive?cancelVoice():startVoice()}><Volume2 size={16}/>{voiceActive?t('음성 입력 중지','Stop voice input'):t('음성으로 길찾기','Find a route by voice')}</button>}
           <form className="route-form" onSubmit={onSearch}>
             <div className="fields route-pickers">
               {currentStart?<div className="current-location-field"><LocateFixed size={19}/><div><span>{t('출발지','Departure')}</span><strong>{t('현재 위치','My location')}</strong><small>{gpsStatus?t(...gpsStatus):t('위치 버튼을 눌러 현재 위치를 확인해 주세요.','Use the location button to get your position.')}</small></div><button type="button" onClick={()=>{setCurrentStart(false);invalidateRoute();}}>{t('변경','Change')}</button></div>
-                :<PlaceField kind="departure" lang={lang} value={from} onChange={value=>{setFrom(value);setFromEntrance(value.id?preferredEntrance(value.id,mode==='a'):'');invalidateRoute();}} open={field==='departure'} setOpen={value=>setField(current=>value?'departure':current==='departure'?null:current)}/>}
+                :<PlaceField kind="departure" lang={lang} value={from} onChange={value=>{setFrom(value);setFromEntrance(value.id?preferredDeparture(value.id,mode==='a'):'');invalidateRoute();}} open={field==='departure'} setOpen={value=>setField(current=>value?'departure':current==='departure'?null:current)}/>}
               {!currentStart&&<EntranceChoice id={from.id} value={fromEntrance} onChange={value=>{setFromEntrance(value);invalidateRoute();}} lang={lang} role="from"/>}
               <div className="route-field-actions"><button type="button" className="text-action" onClick={useMyLocation}><LocateFixed size={15}/>{t('현재 위치에서 출발','Start from my location')}</button>
                 {!currentStart&&<button type="button" className="swap-locations" aria-label={t('출발지와 도착지 바꾸기','Swap departure and destination')} onClick={()=>{setFrom(to);setTo(from);setFromEntrance(toEntrance);setToEntrance(fromEntrance);setField(null);invalidateRoute();}}><ArrowDownUp size={16}/></button>}</div>
@@ -245,14 +285,13 @@ export default function Home(){
               <EntranceChoice id={to.id} value={toEntrance} onChange={value=>{setToEntrance(value);invalidateRoute();}} lang={lang} role="to"/>
             </div>
             <div className="routing-options">
-              <label className="route-check"><input type="checkbox" name="avoid-steep" checked={avoidSteep} onChange={event=>setAvoidSteep(event.target.checked)}/><span>{t('지도·제보의 급경사 피하기','Avoid mapped and reported steep slopes')}<small>{t('기울기 8% 초과 또는 급경사 제보 구간 · 미확인 경사는 판단 불가','Incline over 8% or reported steep sections · unknown slopes cannot be assessed')}</small></span></label>
               {mode==='a'&&<label className="route-check"><input type="checkbox" name="tagged-only" checked={verifiedOnly} onChange={event=>setVerifiedOnly(event.target.checked)}/><span>{t('휠체어 접근 가능 표시된 길만','Only paths tagged wheelchair accessible')}<small>{t('정보가 부족하면 경로를 제공하지 않아요.','No route is returned when the tags are insufficient.')}</small></span></label>}
-              <label className="pace-choice"><span>{t('예상 시간 계산 속도','Pace for the time estimate')}</span><select name="pace" value={pace} onChange={event=>setPace(event.target.value)}><option value="auto">{mode==='a'?t('기본 · 시속 3km','Default · 3 km/h'):t('기본 · 시속 4km','Default · 4 km/h')}</option><option value="2">{t('천천히 · 시속 2km','Slow · 2 km/h')}</option><option value="3">{t('시속 3km','3 km/h')}</option><option value="4">{t('시속 4km','4 km/h')}</option><option value="5">{t('빠르게 · 시속 5km','Brisk · 5 km/h')}</option></select></label>
+              <label className="pace-choice"><span>{t('이동 속도','Travel speed')}</span><select name="pace" value={pace} onChange={event=>setPace(event.target.value)}>{[2,3,4,5].map(kmh=><option key={kmh} value={kmh}>{kmh} km/h</option>)}</select></label>
             </div>
             {error&&<p className="form-error" role="alert">{t(...error)}</p>}
             <button className="primary-button" type="submit" disabled={routeState.phase==='loading'}><Navigation size={17}/>{routeState.phase==='loading'?t('경로 찾는 중…','Finding route…'):t('길찾기','Find route')}</button>
           </form>
-          <button type="button" className="sample-route text-action" onClick={()=>submitPlan('E10-1','W10',false,preferredEntrance('E10-1',mode==='a'),preferredEntrance('W10',mode==='a'))}>{t('농대 1호관 → 백마교양교육관 바로 찾기','Find Agriculture 1 → Baekma General Education')}</button>
+          <button type="button" className="sample-route text-action" onClick={()=>submitPlan('E10-1','W10',false,preferredDeparture('E10-1',mode==='a'),preferredEntrance('W10',mode==='a'))}>{t('농대 1호관 → 백마교양교육관 바로 찾기','Find Agriculture 1 → Baekma General Education')}</button>
           <FieldObservations lang={lang}/>
         </section>
         <section className="route-summary" aria-label={t('길찾기 결과','Route result')} data-route-state={routeState.phase} aria-busy={routeState.phase==='loading'}>
@@ -262,10 +301,6 @@ export default function Home(){
             {routeState.phase==='loading'&&<p className="route-empty" role="status">{t('보행로 자료에서 경로를 찾고 있어요…','Finding a route in the walking-path data…')}</p>}
             {routeState.error&&<><p className="route-error" role="alert">{t(...routeState.error)}</p>{mode==='a'&&(preferredEntrance(activeTo,true)!==planned.toEntrance||(!planned.currentStart&&preferredEntrance(activeFrom,true)!==planned.fromEntrance))&&<button type="button" className="text-action" onClick={()=>submitPlan(activeFrom,activeTo,planned.currentStart,preferredEntrance(activeFrom,true),preferredEntrance(activeTo,true))}>{t('다른 공개지도 출입구로 다시 찾기','Try another mapped entrance')}</button>}</>}
           </div>
-          {routeState.errorKind==='reported-steep'&&avoidSteep&&!verifiedOnly&&<div className="reported-slope-choice">
-            <p>{t('급경사 구간이 포함된 참고 경로를 표시합니다.','This shows a reference route that includes the reported steep section.')}</p>
-            <button type="button" className="text-action" onClick={()=>setAvoidSteep(false)}>{t('급경사 제보 구간 포함해 보기','Include the reported steep section')}</button>
-          </div>}
           {route&&<RouteDetails route={route} lang={lang} selectedStep={activeStep} selectStep={selectStep} speak={speak} progress={progress} navigationActive={navigationActive} onNavigation={toggleNavigation} currentStart={planned.currentStart} accuracy={coords?.accuracy??null} reroute={reroute}/>}
           <div className="summary-actions">{speechButton()}</div>
           <div className="external-links"><a href={kakaoSearch(mapsQuery(end))} target="_blank" rel="noreferrer">{t('카카오맵에서 도착지 검색','Find destination on Kakao Map')} <ExternalLink size={13}/></a><a href={naverSearch(mapsQuery(end))} target="_blank" rel="noreferrer">{t('네이버 지도에서 도착지 검색','Find destination on Naver Map')} <ExternalLink size={13}/></a></div>

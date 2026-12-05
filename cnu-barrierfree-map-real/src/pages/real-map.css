@@ -58,12 +58,12 @@
 .field-map-toolbar>span{font-size:.875rem;color:var(--muted);line-height:1.5}
 .field-map-marker{display:grid!important;place-items:center;background:none;border:0}
 .field-map-symbol{display:grid;place-items:center;width:25px;height:25px;border:2px solid #fff;border-radius:50%;box-shadow:0 1px 5px #1237;color:#fff;background:#98530b;font:bold 18px/1 sans-serif}
-.field-map-symbol.is-ramp{background:#733d9a;font-size:23px}.field-map-symbol.is-crossing{background:#087f78;width:19px;height:19px;font-size:17px}
+.field-map-symbol.is-ramp{background:#733d9a;font-size:23px}.field-map-symbol.is-crossing{background:#ffd400;color:#241d00;width:19px;height:19px;font-size:17px}
 .field-map-symbol.is-no-sidewalk{background:#1854a5}.field-map-symbol.is-blocked{background:#8e2735}.field-map-symbol.is-approach{background:#004098;font-size:13px}
 .field-map-marker:focus-visible{outline:3px solid var(--blue);outline-offset:0;border-radius:50%}
-.real-map-legend .real-legend-route.is-reported{background:#bd3f2d}.real-map-legend .real-legend-crossing{background:#087f78}
+.real-map-legend .real-legend-route.is-reported{background:#bd3f2d}.real-map-legend .real-legend-crossing{background:#ffd400;outline:1px solid #665000}
 .real-map-legend .real-legend-traced{width:24px;height:3px;border-radius:0;background:repeating-linear-gradient(to right,#bd3f2d 0 7px,transparent 7px 11px)}
-.high-contrast .real-route-line.is-reported-guide{stroke:#8f2213}.high-contrast .real-route-crossing{stroke:#00564e}
+.high-contrast .real-route-line.is-reported-guide{stroke:#8f2213}.high-contrast .real-route-crossing{stroke:#ffcf00}
 .large-text .field-map-toolbar>span,.large-text .field-map-toolbar button{font-size:1rem}
 .large-text .real-map-popup-name{font-size:1.15rem}.large-text .real-map-popup-note,.large-text .real-map-popup-facilities{font-size:.96rem}.large-text .real-map-legend,.large-text .real-map-selection-note,.large-text .real-map-route-note{font-size:.95rem}.large-text .real-map-footer{font-size:.88rem}
 @media(min-width:741px) and (max-width:1020px){.real-map-surface{height:520px}.real-map-gesture{width:100%;margin-left:0}}

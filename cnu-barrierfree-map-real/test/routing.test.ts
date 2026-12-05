@@ -5,6 +5,9 @@ import { campusGeodata } from '../src/lib/campus-geodata';
 import { campusEntrances } from '../src/lib/campus-entrances';
 import type { GeoPoint, RouteEndpointInput, RoutingOptions, WalkingNetwork } from '../src/lib/routing-types';
 import './field-routing.test';
+import { routeEndpoint, preferredDeparture } from '../src/lib/use-walking-route';
+import { matchSpokenPlace } from '../src/lib/voice-route';
+import { searchPlaces } from '../src/lib/campus';
 
 const walk: RoutingOptions = { profile: 'walking', avoidSteep: false, verifiedOnly: false };
 const wheelchair: RoutingOptions = { profile: 'wheelchair', avoidSteep: true, verifiedOnly: false };
@@ -186,3 +189,29 @@ test('actual strict tagged-only wheelchair route fails honestly when all ways la
 });
 
 console.log(`${passed} routing tests passed.`);
+
+for (const id of ['gate', 'west', 'east']) {
+  test(`${id}: mapped gate approach supports both endpoint directions and profiles`, () => {
+    const gate = routeEndpoint(id, '')!;
+    const hall = routeEndpoint('E10-1', preferredDeparture('E10-1', true))!;
+    assert(gate.nodeId);
+    for (const profile of ['walking','wheelchair'] as const) for (const [a,b] of [[gate,hall],[hall,gate]]) {
+      const result = findWalkingRoute(network, a, b, { ...walk, profile });
+      assert(result.ok, `${id} ${profile}: ${!result.ok && result.code}`);
+    }
+  });
+}
+
+test('voice place matching and excluded places', () => {
+  assert.equal(matchSpokenPlace('정문'), 'gate');
+  assert.equal(matchSpokenPlace('서문'), 'west');
+  assert.equal(matchSpokenPlace('동문'), 'east');
+  assert.equal(matchSpokenPlace('유성온천역'), undefined);
+  assert(!searchPlaces('').some(id => id === 'station' || id === 'town'));
+});
+
+test('reported ramp/approach defaults remain unchanged', () => {
+  for (const [id, nodeId] of [['E10-1', 13947846783], ['W10', 12455425570]] as const) {
+    for (const wheelchair of [false, true]) assert.equal(routeEndpoint(id, preferredDeparture(id, wheelchair))?.nodeId, nodeId);
+  }
+});
